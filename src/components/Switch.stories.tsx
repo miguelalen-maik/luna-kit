@@ -1,0 +1,19 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useArgs } from 'storybook/preview-api'
+import { Switch } from './Switch'
+
+const meta = {
+  title: 'Componentes/Switch',
+  component: Switch,
+  args: { on: false, label: 'Activar efecto', disabled: false, onChange: () => {} },
+  parameters: { docs: { description: { component: 'Interruptor de encendido. Azul cuando está activo. Figma: `switch` (12:100).' } } },
+  render: function Render(args) {
+    const [, update] = useArgs()
+    return <Switch {...args} onChange={v => update({ on: v })} />
+  },
+} satisfies Meta<typeof Switch>
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Apagado: Story = {}
+export const Encendido: Story = { args: { on: true } }

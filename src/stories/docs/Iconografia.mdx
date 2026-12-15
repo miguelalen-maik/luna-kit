@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { IconGallery, IconWeights } from '../blocks/IconBlocks'
+
+<Meta title="Fundamentos/Iconografía" />
+
+# Iconografía
+
+Iconos **Phosphor** (licencia MIT), paquete `@phosphor-icons/react`. En Figma están en la página *Iconos* con el mismo nombre que en código.
+
+## Pesos
+
+<IconWeights />
+
+## Cómo usarlos
+
+Siempre a través del componente `Icon`, que fija el tamaño y hereda el color del texto:
+
+```tsx
+import { Icon } from 'luna-kit'
+import { Trash } from '@phosphor-icons/react'
+
+<Icon icon={Trash} size={16} />
+```
+
+Tamaños habituales: 12 px (flechas de acordeón), 14 px (botones), 16 px (botones de icono).
+
+## Los que usa LunaType Lab
+
+<IconGallery />

@@ -1,0 +1,191 @@
+/* Luna Kit · componentes. Requiere tokens.css. Clases con prefijo lk- para no chocar con las apps. */
+
+.lk-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.lk-icon svg { display: block; }
+
+/* ---------- button (Figma 12:95) ---------- */
+.lk-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1-5);
+  height: 28px; padding: 0 var(--space-3); border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-default); background: var(--color-bg-inset); color: var(--color-text-primary);
+  font-family: var(--font-sans); font-size: var(--font-size-xs); line-height: 1; white-space: nowrap; cursor: pointer;
+}
+.lk-btn:hover:not(:disabled) { background: var(--color-bg-element); }
+.lk-btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.lk-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.lk-btn--ghost { background: transparent; }
+.lk-btn--sm { height: 24px; padding: 0 var(--space-2); }
+.lk-btn--lg { height: 44px; padding: 0 22px; font-size: var(--font-size-base); gap: var(--space-2); border-radius: var(--radius-xl); }
+.lk-btn--block { width: 100%; }
+/* principal: rosa con bisel y anillo oscuro (valores de Figma) */
+.lk-btn--primary {
+  --lk-btn-ring: 0 0 0 3px var(--gray-950), 0 0 0 4px rgb(255 255 255 / 0.1);
+  border: 0; color: var(--gray-950); font-weight: var(--font-weight-medium);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(0 0 0 / 0.10)), var(--color-accent-pink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), inset 0 -1px 1px rgb(0 0 0 / 0.22), var(--lk-btn-ring);
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.lk-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.32), rgb(0 0 0 / 0.04)), var(--color-accent-pink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 0.1px 1px rgb(0 0 0 / 0.22), var(--lk-btn-ring), 0 0 18px 2px rgb(236 151 170 / 0.35);
+}
+.lk-btn--primary:active:not(:disabled) { background: var(--color-accent-pink); box-shadow: inset 0 1.5px 2px rgb(0 0 0 / 0.28), var(--lk-btn-ring); }
+.lk-btn--primary:disabled { box-shadow: none; }
+
+/* ---------- icon button ---------- */
+.lk-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; padding: 0; border-radius: var(--radius-lg);
+  background: transparent; border: 1px solid var(--color-border-subtle); color: var(--color-text-secondary); cursor: pointer;
+}
+.lk-icon-btn--sm { width: 24px; height: 24px; }
+.lk-icon-btn--ghost { border-color: transparent; }
+.lk-icon-btn:hover:not(:disabled) { color: var(--color-text-primary); background: var(--color-bg-element); border-color: var(--color-border-default); }
+.lk-icon-btn--ghost:hover:not(:disabled) { border-color: transparent; }
+.lk-icon-btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 1px; }
+.lk-icon-btn:disabled { opacity: 0.35; cursor: default; }
+/* Accents/Red de Figma; aún no es token */
+.lk-icon-btn--danger { color: #ff383c; }
+
+/* ---------- checkbox (Figma 11:51) ---------- */
+.lk-checkbox { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
+.lk-checkbox input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.lk-checkbox-box {
+  flex: none; width: 18px; height: 18px; margin-top: var(--space-0-5); border-radius: var(--radius-md);
+  background: var(--color-bg-inset); box-shadow: inset 0 0 0 1px var(--color-border-default);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--gray-950);
+}
+.lk-checkbox:hover .lk-checkbox-box { box-shadow: inset 0 0 0 1px var(--color-text-muted); }
+.lk-checkbox input:checked + .lk-checkbox-box { background: var(--color-accent-pink); box-shadow: inset 0 0 0 1px var(--color-accent-pink); }
+.lk-checkbox:hover input:checked + .lk-checkbox-box { opacity: 0.8; }
+.lk-checkbox input:focus-visible + .lk-checkbox-box { box-shadow: inset 0 0 0 1px var(--color-border-default), 0 0 0 2px var(--color-focus-ring); }
+.lk-checkbox input:checked:focus-visible + .lk-checkbox-box { box-shadow: inset 0 0 0 1px var(--color-accent-pink), 0 0 0 2px var(--color-focus-ring); }
+.lk-checkbox-label { font-family: var(--font-sans); font-size: var(--font-size-sm); line-height: 20px; color: var(--color-text-secondary); }
+.lk-checkbox.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.lk-checkbox.is-disabled:hover .lk-checkbox-box { box-shadow: inset 0 0 0 1px var(--color-border-default); }
+
+/* ---------- switch (Figma 12:100) ---------- */
+.lk-switch {
+  width: 32px; height: 18px; border-radius: 9px; border: 0; cursor: pointer; flex: none;
+  background: var(--color-bg-element); position: relative; padding: 0;
+}
+.lk-switch span { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-text-secondary); transition: transform 0.15s; }
+.lk-switch.is-on { background: var(--color-accent-blue); }
+.lk-switch.is-on span { transform: translateX(14px); background: var(--gray-50); }
+.lk-switch:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.lk-switch:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- row ---------- */
+.lk-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: var(--space-2); font-family: var(--font-sans); }
+.lk-row-label { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+.lk-row-control { min-width: 0; }
+
+/* ---------- slider (Figma 12:114) ---------- */
+.lk-slider { display: grid; grid-template-columns: 58px 1fr; gap: var(--space-3); align-items: center; font-family: var(--font-sans); }
+.lk-slider-value {
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-md); color: var(--color-text-primary);
+  font-size: var(--font-size-sm); padding: 4px 8px; text-align: left; white-space: nowrap; overflow: hidden;
+}
+.lk-slider input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; margin: 0; background: transparent; cursor: grab; }
+.lk-slider input[type='range']:active { cursor: grabbing; }
+.lk-slider input[type='range']::-webkit-slider-runnable-track {
+  height: 2.5px; border-radius: 2px;
+  background: linear-gradient(to right, var(--color-text-primary) var(--pct), var(--color-border-default) var(--pct));
+}
+.lk-slider input[type='range']::-moz-range-track { height: 2.5px; background: var(--color-border-default); border-radius: 2px; }
+.lk-slider input[type='range']::-moz-range-progress { height: 2.5px; background: var(--color-text-primary); border-radius: 2px; }
+.lk-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; margin-top: -5.75px;
+  background: var(--color-text-primary); border: 2px solid var(--color-bg-surface); transition: box-shadow 0.12s;
+}
+.lk-slider input[type='range']::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--color-text-primary); border: 2px solid var(--color-bg-surface); transition: box-shadow 0.12s; }
+.lk-slider input[type='range']:hover::-webkit-slider-thumb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-text-primary) 18%, transparent); }
+.lk-slider input[type='range']:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-text-primary) 26%, transparent); }
+.lk-slider input[type='range']:hover::-moz-range-thumb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-text-primary) 18%, transparent); }
+.lk-slider input[type='range']:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 4px; border-radius: 2px; }
+
+/* ---------- segmented (Figma 12:105) ---------- */
+.lk-segmented { display: flex; width: 100%; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 3px; gap: 3px; font-family: var(--font-sans); }
+.lk-segmented button {
+  flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--color-text-muted); border-radius: 3px;
+  font: inherit; font-size: var(--font-size-sm); padding: 2px 6px; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.lk-segmented button:hover { color: var(--color-text-primary); }
+.lk-segmented button.is-on { background: var(--color-bg-element); color: var(--color-text-primary); }
+.lk-segmented button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 0; }
+.lk-segmented:not(.lk-segmented--icons):has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
+.lk-segmented--icons button { display: inline-flex; align-items: center; justify-content: center; padding-top: 5px; padding-bottom: 5px; }
+.lk-segmented--compact { width: auto; padding: 2px; gap: 2px; }
+.lk-segmented--compact button { flex: none; width: 26px; height: 22px; padding: 0; }
+.lk-segmented--compact svg { width: 15px; height: 15px; }
+
+/* ---------- collapse ---------- */
+.lk-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lk-collapse.is-open { grid-template-rows: 1fr; }
+.lk-collapse-inner { min-height: 0; overflow: hidden; }
+.lk-collapse-inner > * { opacity: 0; transition: opacity 180ms ease-out; }
+.lk-collapse.is-open .lk-collapse-inner > * { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .lk-collapse, .lk-collapse-inner > * { transition: none; } }
+
+/* ---------- accordion ---------- */
+.lk-accordion { display: flex; flex-direction: column; font-family: var(--font-sans); }
+.lk-accordion-head { display: flex; align-items: center; gap: var(--space-1); }
+.lk-accordion-title {
+  flex: 1; display: flex; align-items: center; gap: var(--space-2); height: 28px; margin: 0; padding: 0; border: 0; background: transparent;
+  cursor: pointer; text-align: left; font: inherit; font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.lk-accordion-title:hover, .lk-accordion.is-open .lk-accordion-title { color: var(--color-text-primary); }
+.lk-accordion-title:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+.lk-accordion-count {
+  margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--radius-full); background: var(--color-bg-element);
+  color: var(--color-text-primary); font-size: 11px; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center;
+}
+.lk-accordion-extra { display: flex; align-items: center; gap: var(--space-1); color: var(--color-text-secondary); }
+.lk-accordion-body { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2); }
+
+/* ---------- group (tarjeta con interruptor) ---------- */
+.lk-group { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); padding: var(--space-3); display: flex; flex-direction: column; font-family: var(--font-sans); color: var(--color-text-primary); }
+.lk-group.is-on { border-color: var(--color-border-default); }
+.lk-group-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 28px; }
+.lk-group-title { display: flex; align-items: center; gap: var(--space-1); min-width: 0; }
+.lk-group-title h3 { margin: 0; font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.lk-group-pick { margin-left: auto; display: inline-flex; align-items: center; }
+.lk-group-pick.is-hidden { visibility: hidden; }
+.lk-group-body { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-3); }
+
+/* ---------- tooltip (Figma: tooltip, tooltip-arrow) ---------- */
+.lk-tooltip-trigger {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0;
+  border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text-muted); cursor: help;
+}
+.lk-tooltip-trigger:hover, .lk-tooltip-trigger:focus-visible { color: var(--color-text-primary); background: var(--color-bg-element); }
+.lk-tooltip {
+  position: fixed; z-index: 100; max-width: 280px; padding: 6px 8px;
+  background: var(--color-tooltip-bg); color: var(--color-tooltip-fg); border: 1px solid var(--color-tooltip-border);
+  border-radius: var(--radius-md); font-family: var(--font-sans); font-size: var(--font-size-xs); line-height: 1.4;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.35); pointer-events: none; animation: lk-tip-in 0.12s ease-out;
+}
+@keyframes lk-tip-in { from { opacity: 0; transform: translateY(2px); } }
+.lk-tooltip::before { content: ''; position: absolute; background: var(--color-tooltip-bg); left: calc(var(--arrow-x, 50%) - 6px); width: 12px; height: 6px; }
+.lk-tooltip[data-arrow='top']::before { bottom: calc(100% - 0.5px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lk-tooltip[data-arrow='bottom']::before { top: calc(100% - 0.5px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.lk-tooltip-key { margin-left: var(--space-2); font: inherit; opacity: 0.6; }
+
+/* ---------- chip ---------- */
+.lk-chip {
+  background: transparent; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-full); padding: 3px 10px;
+  font-family: var(--font-sans); font-size: var(--font-size-xs); color: var(--color-text-secondary); cursor: pointer;
+}
+.lk-chip:hover { color: var(--color-text-primary); border-color: var(--color-border-default); }
+.lk-chip.is-on { background: var(--color-bg-element); color: var(--color-text-primary); border-color: transparent; }
+.lk-chip:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+/* ---------- text field ---------- */
+.lk-field { display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-sans); font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.lk-field input {
+  background: transparent; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 6px 8px;
+  font: inherit; font-size: var(--font-size-sm); color: var(--color-text-primary);
+}
+.lk-field input:focus { outline: none; border-color: var(--color-focus-ring); }

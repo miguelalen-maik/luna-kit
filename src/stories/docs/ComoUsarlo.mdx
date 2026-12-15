@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Empieza aquí/Cómo usarlo" />
+
+# Cómo usarlo en una app
+
+## 1. Instalar
+
+Mientras el repositorio sea privado, se instala desde GitHub fijando una versión (etiqueta):
+
+```bash
+npm install github:miguelalen-maik/luna-kit#v0.1.0
+```
+
+También hacen falta React y los iconos Phosphor (la app ya los tiene casi siempre):
+
+```bash
+npm install react react-dom @phosphor-icons/react
+```
+
+## 2. Cargar los estilos una vez
+
+En el punto de entrada de la app (`main.tsx`):
+
+```ts
+import 'luna-kit/styles.css' // tokens + componentes
+```
+
+Si solo quieres las variables (colores, espacios…) sin los componentes: `import 'luna-kit/tokens.css'`.
+
+La fuente **Plus Jakarta Sans** la carga cada app (es libre, licencia OFL).
+
+## 3. Usar componentes
+
+```tsx
+import { Button, Slider, Switch } from 'luna-kit'
+
+<Button variant="primary">Exportar</Button>
+```
+
+## 4. Tema claro u oscuro
+
+Oscuro es el tema por defecto. Para el claro, pon `data-theme="light"` en `<html>` o en cualquier contenedor:
+
+```ts
+document.documentElement.dataset.theme = 'light'
+```
+
+## 5. Usar los tokens en tu propio CSS
+
+```css
+.mi-tarjeta {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  color: var(--color-text-primary);
+}
+```
+
+Usa siempre los tokens **semánticos** (`--color-bg-*`, `--color-text-*`…), no los primitivos (`--gray-700`): así el tema claro funciona solo.
