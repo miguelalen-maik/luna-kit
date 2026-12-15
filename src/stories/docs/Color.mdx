@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { PrimitivePalette, SemanticTable, Callout } from '../blocks/TokenBlocks'
+
+<Meta title="Fundamentos/Color" />
+
+# Color
+
+Dos niveles, igual que en Figma:
+
+- **Primitivos**: la paleta (grises, azul, rosa). Son valores fijos.
+- **Semánticos**: el uso (fondo, texto, borde…). Cambian según el tema y apuntan a un primitivo.
+
+<Callout>
+En componentes y apps usa siempre los **semánticos**. Los primitivos solo se tocan al definir el tema.
+</Callout>
+
+## Semánticos
+
+### Fondos
+<SemanticTable group="bg" />
+
+### Texto e iconos
+<SemanticTable group="text" />
+<SemanticTable group="icon" />
+
+### Bordes
+<SemanticTable group="border" />
+
+### Acentos y foco
+El **rosa** es la acción principal y la selección. El **azul**, estados encendidos (switch) y foco de teclado.
+<SemanticTable group="accent" />
+<SemanticTable group="focus" />
+
+### Tooltip y capas
+<SemanticTable group="tooltip" />
+<SemanticTable group="overlay" />
+
+## Primitivos
+
+<PrimitivePalette />

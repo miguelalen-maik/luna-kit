@@ -1,0 +1,55 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Callout } from '../blocks/TokenBlocks'
+
+<Meta title="Empieza aquí/Cómo actualizar" />
+
+# Cómo actualizar un componente
+
+Ejemplo: quieres que el **Switch** encendido sea rosa en vez de azul.
+
+## Paso 1 · Cambiarlo en Figma
+
+Edita el componente en el archivo del sistema de diseño (página *Componentes*). Si el cambio es de un color, espacio o radio, cambia la **variable**, no el valor suelto.
+
+## Paso 2 · Pasar el cambio al código
+
+Pídeselo a Claude con el enlace del nodo de Figma, o hazlo tú:
+
+- **Si cambiaste una variable** (color, espacio…): actualiza `tokens/tokens.json` y ejecuta `npm run tokens`. Se regenera `src/styles/tokens.css`.
+- **Si cambiaste el componente**: su código está en `src/components/Switch.tsx` y su estilo en `src/styles/components.css` (busca `lk-switch`).
+
+## Paso 3 · Comprobarlo en Storybook
+
+```bash
+npm run storybook
+```
+
+Se abre en `http://localhost:6006`. Mira el componente en **Oscuro** y en **Claro** (selector de arriba).
+
+## Paso 4 · Rama y PR
+
+Los cambios van en una rama y se fusionan con un pull request en github.com (como en programa-fuentes). Al fusionar, la documentación pública se actualiza sola en Vercel.
+
+## Paso 5 · Subir la versión
+
+En `package.json`, sube `version` siguiendo esta regla:
+
+| Cambio | Ejemplo | Versión |
+| --- | --- | --- |
+| Arreglo o retoque visual | color del switch | 0.1.0 → **0.1.1** |
+| Algo nuevo que no rompe nada | componente nuevo | 0.1.1 → **0.2.0** |
+| Algo que obliga a tocar las apps | renombrar una prop | 0.2.0 → **1.0.0** |
+
+Después crea la etiqueta en GitHub (*Releases › Draft a new release*, etiqueta `v0.1.1`).
+
+## Paso 6 · Actualizar cada app
+
+En cada app que use Luna Kit, cambia la versión y reinstala:
+
+```bash
+npm install github:miguelalen-maik/luna-kit#v0.1.1
+```
+
+<Callout>
+Cada app decide cuándo actualizarse. Así un cambio en Luna Kit nunca rompe una app sin que tú lo sepas.
+</Callout>

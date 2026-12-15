@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Callout } from '../blocks/TokenBlocks'
+
+<Meta title="Empieza aquí/Introducción" />
+
+# Luna Kit
+
+Sistema de diseño de las apps de **alendeluna**. Lo usa primero **LunaType Lab** (la app de tipografía) y servirá para las siguientes.
+
+Tiene tres capas:
+
+1. **Tokens**: colores, espaciado, radios y tipografía. Salen de Figma (colecciones *Primitives*, *Theme* y *Scale*) a `tokens/tokens.json`, y de ahí a variables CSS.
+2. **Componentes React**: botón, checkbox, switch, slider, segmentado, acordeón, tooltip… Solo usan tokens, nunca colores sueltos.
+3. **Esta documentación**: cada componente con sus variantes, sus controles y su código.
+
+<Callout>
+Arriba tienes el selector de tema (icono de pincel): **Oscuro** o **Claro**. Todos los componentes cambian con él.
+</Callout>
+
+## Cómo está ordenado
+
+- **Fundamentos**: las piezas base (color, temas, tipografía, espaciado, radios, iconografía).
+- **Componentes**: cada pieza de interfaz, con una página de documentación y sus variantes.
+
+## Fuente de verdad
+
+El diseño manda: primero se cambia en **Figma** (archivo del sistema de diseño), después en el código. La guía *Empieza aquí › Cómo actualizar* explica los pasos.

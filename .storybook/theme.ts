@@ -1,0 +1,30 @@
+import { create } from 'storybook/theming/create'
+
+// Interfaz de Storybook con los colores de Luna Kit (tema oscuro)
+export default create({
+  base: 'dark',
+  brandTitle: 'Luna Kit',
+  brandUrl: 'https://www.alendeluna.es',
+  brandImage: './luna-kit.svg',
+  brandTarget: '_blank',
+  fontBase: "'Plus Jakarta Sans', system-ui, sans-serif",
+  fontCode: "'JetBrains Mono', ui-monospace, Menlo, monospace",
+  colorPrimary: '#ec97aa',
+  colorSecondary: '#3680c8',
+  appBg: '#181b1b',
+  appContentBg: '#262b2b',
+  appPreviewBg: '#262b2b',
+  appBorderColor: '#303636',
+  appBorderRadius: 6,
+  textColor: '#fafafa',
+  textMutedColor: '#899494',
+  textInverseColor: '#181b1b',
+  barBg: '#181b1b',
+  barTextColor: '#b7bebe',
+  barSelectedColor: '#ec97aa',
+  barHoverColor: '#fafafa',
+  inputBg: '#303636',
+  inputBorder: '#525b5b',
+  inputTextColor: '#fafafa',
+  inputBorderRadius: 4,
+})

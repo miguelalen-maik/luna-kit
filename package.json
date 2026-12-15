@@ -1,0 +1,55 @@
+{
+  "name": "luna-kit",
+  "version": "0.1.0",
+  "description": "Luna Kit: sistema de diseño de las apps de alendeluna (tokens, componentes React y Storybook)",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./styles.css": "./dist/styles.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "files": [
+    "dist",
+    "tokens"
+  ],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "build": "npm run tokens && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "npm run tokens && storybook build -o storybook-static",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "@phosphor-icons/react": "^2.1.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "@storybook/addon-docs": "^11.0.6",
+    "@storybook/addon-themes": "^11.0.6",
+    "@storybook/react-vite": "^11.0.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.6",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.3"
+  }
+}

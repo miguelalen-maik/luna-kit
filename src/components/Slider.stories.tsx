@@ -1,0 +1,21 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useArgs } from 'storybook/preview-api'
+import { Slider } from './Slider'
+
+const meta = {
+  title: 'Componentes/Slider',
+  component: Slider,
+  args: { label: 'Grosor', value: 40, min: 0, max: 100, step: 1, unit: '', bare: false, onChange: () => {} },
+  decorators: [Story => <div style={{ width: 300 }}><Story /></div>],
+  parameters: { docs: { description: { component: 'Caja con el valor + pista con relleno. Por defecto va en una fila con etiqueta (`Row`); con `bare` sale solo el control. Figma: `slider` (12:114).' } } },
+  render: function Render(args) {
+    const [, update] = useArgs()
+    return <Slider {...args} onChange={v => update({ value: v })} />
+  },
+} satisfies Meta<typeof Slider>
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+export const ConUnidad: Story = { name: 'Con unidad', args: { label: 'Ángulo', value: 12, min: -45, max: 45, unit: '°' } }
+export const SinEtiqueta: Story = { name: 'Sin etiqueta', args: { bare: true } }

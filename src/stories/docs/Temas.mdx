@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ThemePair } from '../blocks/TokenBlocks'
+
+<Meta title="Fundamentos/Temas" />
+
+# Temas
+
+Luna Kit tiene dos temas: **Oscuro** (por defecto) y **Claro**. Son los modos *Dark* y *Light* de la colección *Theme* en Figma.
+
+<ThemePair />
+
+## Cómo se activa
+
+Oscuro no necesita nada. Para el claro:
+
+```html
+<html data-theme="light">
+```
+
+Funciona en cualquier contenedor, así que puedes tener una zona clara dentro de una app oscura.
+
+## Excepción
+
+Los **tooltips** siguen al tema (oscuros en oscuro, claros en claro). En LunaType Lab la hoja de la vista previa es siempre clara porque simula papel: eso es de la app, no del sistema.
