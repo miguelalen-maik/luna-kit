@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { ColorPicker } from './ColorPicker'
 
 export type ColorFieldProps = {
@@ -7,7 +7,7 @@ export type ColorFieldProps = {
   /** color en HEX (#RRGGBB) */
   value: string
   onChange: (hex: string) => void
-  /** hacia dónde se abre el selector. Por defecto, debajo y alineado a la izquierda */
+  /** hacia dónde prefiere abrirse el selector (si no cabe, se da la vuelta y se mete en la ventana) */
   placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
 }
 
@@ -21,6 +21,32 @@ export function ColorField({ label, value, onChange, placement = 'bottom-start' 
   const btn = useRef<HTMLButtonElement>(null)
   const pop = useRef<HTMLDivElement>(null)
   const id = useId()
+  const [pos, setPos] = useState<CSSProperties>({ visibility: 'hidden' })
+
+  // posición fija respecto a la ventana: así no lo recorta un panel con scroll
+  useLayoutEffect(() => {
+    if (!open) return
+    const place = () => {
+      const b = btn.current?.getBoundingClientRect(), pw = pop.current?.offsetWidth ?? 0, ph = pop.current?.offsetHeight ?? 0
+      if (!b) return
+      const m = 8, vw = window.innerWidth, vh = window.innerHeight
+      const [side, align] = placement.split('-') as ['top' | 'bottom', 'start' | 'end']
+      let top = side === 'bottom' ? b.bottom + m : b.top - m - ph
+      if (side === 'bottom' && top + ph > vh - m && b.top - m - ph >= m) top = b.top - m - ph
+      if (side === 'top' && top < m && b.bottom + m + ph <= vh - m) top = b.bottom + m
+      let left = align === 'start' ? b.left : b.right - pw
+      left = Math.min(Math.max(m, left), vw - pw - m)
+      top = Math.min(Math.max(m, top), Math.max(m, vh - ph - m))
+      setPos({ top, left })
+    }
+    place()
+    window.addEventListener('resize', place)
+    window.addEventListener('scroll', place, true)
+    return () => {
+      window.removeEventListener('resize', place)
+      window.removeEventListener('scroll', place, true)
+    }
+  }, [open, placement])
 
   useEffect(() => {
     if (!open) return
@@ -47,14 +73,14 @@ export function ColorField({ label, value, onChange, placement = 'bottom-start' 
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        onClick={() => setOpen(o => !o)}
+        onClick={() => { setPos({ visibility: 'hidden' }); setOpen(o => !o) }}
       >
         <span className="lk-swatch" style={{ background: value }} aria-hidden="true" />
         <span className="lk-swatch-label">{label}</span>
         <span className="lk-visually-hidden">{`, ${value}`}</span>
       </button>
       {open && (
-        <div ref={pop} id={id} className={`lk-color-pop lk-color-pop--${placement}`} role="dialog" aria-label={label}>
+        <div ref={pop} id={id} className="lk-color-pop lk-color-pop--floating" style={pos} role="dialog" aria-label={label}>
           <ColorPicker value={value} onChange={onChange} label={label} />
         </div>
       )}

@@ -244,8 +244,5 @@
   background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
 }
-.lk-color-pop--bottom-start { top: calc(100% + 8px); left: 0; }
-.lk-color-pop--bottom-end { top: calc(100% + 8px); right: 0; }
-.lk-color-pop--top-start { bottom: calc(100% + 8px); left: 0; }
-.lk-color-pop--top-end { bottom: calc(100% + 8px); right: 0; }
+.lk-color-pop--floating { position: fixed; }
 .lk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

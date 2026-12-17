@@ -72,4 +72,4 @@ import { ColorPicker, ColorField } from 'luna-kit'
 | `value` | `string` | HEX. Si no es válido se ignora. |
 | `onChange` | `(hex: string) => void` | Siempre `#RRGGBB` en mayúsculas. |
 | `label` | `string` | Nombre accesible del grupo. |
-| `placement` (ColorField) | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | Dónde se abre el panel. |
+| `placement` (ColorField) | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | Dónde prefiere abrirse. Si no cabe, se da la vuelta y se mete en la ventana. Va en posición fija, así un panel con scroll no lo recorta. |
