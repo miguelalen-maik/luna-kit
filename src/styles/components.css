@@ -189,3 +189,63 @@
   font: inherit; font-size: var(--font-size-sm); color: var(--color-text-primary);
 }
 .lk-field input:focus { outline: none; border-color: var(--color-focus-ring); }
+
+/* ---------- color picker (Figma: color-picker) ---------- */
+.lk-color {
+  display: flex; flex-direction: column; gap: var(--space-4); width: 320px; max-width: 100%;
+  font-family: var(--font-sans); color: var(--color-text-primary);
+}
+.lk-color-area {
+  position: relative; height: 238px; border-radius: var(--radius-lg); cursor: crosshair; touch-action: none;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+/* saturación (blanco → tono) y brillo (transparente → negro) encima del tono puro */
+.lk-color-area::before, .lk-color-area::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.lk-color-area::before { background: linear-gradient(90deg, #fff, rgb(255 255 255 / 0)); }
+.lk-color-area::after { background: linear-gradient(0deg, #000, rgb(0 0 0 / 0)); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+.lk-color-hue {
+  position: relative; height: 12px; border-radius: var(--radius-full); cursor: pointer; touch-action: none;
+  background: linear-gradient(90deg, #f00 0%, #ff0 16.67%, #0f0 33.33%, #0ff 50%, #00f 66.67%, #f0f 83.33%, #f00 100%);
+}
+.lk-color-thumb {
+  position: absolute; z-index: 1; width: 20px; height: 20px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  border: 4px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+.lk-color-hue .lk-color-thumb { top: 50%; }
+.lk-color-area:focus-visible, .lk-color-hue:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.lk-color-area:focus-visible .lk-color-thumb, .lk-color-hue:focus-visible .lk-color-thumb { box-shadow: 0 0 0 2px var(--color-focus-ring), 0 2px 6px rgb(0 0 0 / 0.3); }
+.lk-color-fields { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: var(--space-2); }
+.lk-color-field { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
+.lk-color-field label { font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+.lk-color-field input {
+  width: 100%; height: 36px; padding: 0 var(--space-2); box-sizing: border-box;
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-lg);
+  background: var(--color-bg-inset); color: var(--color-text-primary);
+  font-family: var(--font-sans); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums;
+}
+.lk-color-field input:focus { outline: none; border-color: var(--color-focus-ring); box-shadow: 0 0 0 1px var(--color-focus-ring); }
+.lk-color-field input[aria-invalid='true'] { border-color: var(--color-accent-pink); box-shadow: 0 0 0 1px var(--color-accent-pink); }
+
+/* ---------- color field: muestra + etiqueta que abre el selector ---------- */
+.lk-color-field-wrap { position: relative; display: inline-flex; }
+.lk-swatch-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2); height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-sans); font-size: var(--font-size-sm); color: var(--color-text-primary);
+}
+.lk-swatch {
+  width: 28px; height: 28px; box-sizing: border-box; border-radius: var(--radius-lg); flex: none;
+  border: 1px solid var(--color-border-default); box-shadow: inset 0 0 0 4px var(--color-bg-inset);
+}
+.lk-swatch-btn:hover .lk-swatch { border-color: var(--color-text-muted); }
+.lk-swatch-btn:focus-visible { outline: none; }
+.lk-swatch-btn:focus-visible .lk-swatch { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.lk-color-pop {
+  position: absolute; z-index: 50; padding: var(--space-4); box-sizing: border-box;
+  background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+}
+.lk-color-pop--bottom-start { top: calc(100% + 8px); left: 0; }
+.lk-color-pop--bottom-end { top: calc(100% + 8px); right: 0; }
+.lk-color-pop--top-start { bottom: calc(100% + 8px); left: 0; }
+.lk-color-pop--top-end { bottom: calc(100% + 8px); right: 0; }
+.lk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

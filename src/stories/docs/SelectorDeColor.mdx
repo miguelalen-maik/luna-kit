@@ -1,0 +1,75 @@
+import { Meta, Canvas, Controls, Story } from '@storybook/addon-docs/blocks'
+import * as Stories from '../../components/ColorPicker.stories'
+
+<Meta of={Stories} name="Guía" />
+
+# Selector de color
+
+Un único componente para elegir un color: **área de saturación y brillo**, **barra de tono** y **campos HEX, R, G y B**. Existe en Figma como `color-picker` (con variantes *Dark* y *Light*) y en código como `ColorPicker`. Para abrirlo desde una muestra pequeña se usa `ColorField`.
+
+<Canvas of={Stories.Default} />
+
+<Controls of={Stories.Default} />
+
+## Anatomía
+
+1. **Panel** · fondo `bg/surface`, borde `border/default`, radio `xl` (8 px), relleno 16 px. Es la clase `lk-color-pop`.
+2. **Área de color** · 238 px de alto, radio `lg` (6 px). Eje horizontal = saturación (0 a la izquierda), eje vertical = brillo (100 arriba). Encima, el **tirador**: círculo blanco con el color elegido dentro.
+3. **Barra de tono** · 12 px de alto, píldora con el arcoíris de 0º a 360º y su tirador.
+4. **Campos** · `Hex` (más ancho) y `R`, `G`, `B`. Etiqueta en `text/secondary` 12 px; caja `bg/inset` con borde `border/default`, 36 px de alto.
+5. **Foco** · anillo `focus-ring` en el área, la barra y los campos.
+
+## Temas
+
+El tema cambia **solo el aspecto** del panel (superficie, bordes, texto y foco salen de los tokens). El color elegido es el mismo en Oscuro y en Claro.
+
+<Canvas of={Stories.ClaroYOscuro} />
+
+## Comportamiento
+
+- **Todo sincronizado.** Mover el tirador del área, el de la barra o escribir en un campo actualiza todo lo demás al momento.
+- **HEX.** Acepta `#RRGGBB`, `RRGGBB` y la forma corta `#RGB`, en mayúsculas o minúsculas. Seis dígitos se aplican mientras escribes; la forma corta, al pulsar Intro o salir del campo. Siempre devuelve `#RRGGBB` en mayúsculas.
+- **R, G, B.** Enteros de 0 a 255.
+- **Entradas no válidas.** El campo se marca en rosa y el color no cambia. Al salir (o con Esc) vuelve al **último valor válido**: nunca se pierde el color.
+- **Grises y negro.** No tienen tono; el selector recuerda el último para que la barra no salte a rojo.
+
+<Canvas of={Stories.Negro} />
+
+## Teclado
+
+| Dónde | Tecla | Qué hace |
+| --- | --- | --- |
+| Área | ← → | Saturación −1 / +1 (con Mayús, 10) |
+| Área | ↑ ↓ | Brillo +1 / −1 (con Mayús, 10) |
+| Área | Inicio / Fin | Saturación 0 / 100 |
+| Área | RePág / AvPág | Brillo 100 / 0 |
+| Barra | ← → ↑ ↓ | Tono −1 / +1 grado (con Mayús, 10) |
+| Barra | Inicio / Fin | Tono 0º / 360º |
+| R, G, B | ↑ ↓ | +1 / −1 (con Mayús, 10) |
+| Campos | Intro | Aplica; si no es válido, recupera el último |
+| Campos | Esc | Descarta lo escrito |
+| ColorField | Esc | Cierra el panel y devuelve el foco a la muestra |
+
+Lectores de pantalla: el área y la barra son `role="slider"` con su valor en texto («Saturación 80 %, brillo 60 %», «Tono 35º»).
+
+## ColorField
+
+Muestra de 28 px (como la caja de valor de los sliders) + etiqueta. Al pulsarla abre el selector en un panel flotante; se cierra con Esc, con un clic fuera o volviendo a pulsar. Es lo que usa LunaType Lab en *Modo de vista · Limpio* para **Letras** y **Fondo**: ocupa la misma altura que la fila *Calidad* de Fotocopia, así la interfaz no salta al cambiar de modo.
+
+<Canvas of={Stories.CampoDeColor} />
+
+## Código
+
+```tsx
+import { ColorPicker, ColorField } from 'luna-kit'
+
+<ColorPicker value={hex} onChange={setHex} label="Color de las letras" />
+<ColorField label="Fondo" value={paper} onChange={setPaper} />
+```
+
+| Prop | Tipo | Notas |
+| --- | --- | --- |
+| `value` | `string` | HEX. Si no es válido se ignora. |
+| `onChange` | `(hex: string) => void` | Siempre `#RRGGBB` en mayúsculas. |
+| `label` | `string` | Nombre accesible del grupo. |
+| `placement` (ColorField) | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | Dónde se abre el panel. |
