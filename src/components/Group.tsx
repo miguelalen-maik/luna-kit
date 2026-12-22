@@ -11,6 +11,8 @@ export type GroupProps = {
   onToggle: (on: boolean) => void
   /** control pequeño a la derecha del título (solo visible encendido) */
   head?: ReactNode
+  /** encendido solo en parte de lo que se edita a la vez (ver `Switch`) */
+  mixed?: boolean
   /**
    * ms de espera antes de avisar a `onToggle`: la animación va primero y el cálculo
    * pesado después, para que no se congele. 0 = aviso inmediato.
@@ -20,7 +22,7 @@ export type GroupProps = {
 }
 
 /** Tarjeta con interruptor que despliega sus controles (en LunaType Lab, cada efecto). */
-export function Group({ title, hint, on, onToggle, head, toggleDelay = 0, children }: GroupProps) {
+export function Group({ title, hint, on, onToggle, head, mixed, toggleDelay = 0, children }: GroupProps) {
   const [open, setOpen] = useState(on)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => setOpen(on), [on])
@@ -39,7 +41,7 @@ export function Group({ title, hint, on, onToggle, head, toggleDelay = 0, childr
           {hint && <Tooltip text={hint} label={`Qué hace ${title}`} />}
         </div>
         {head && <div className={`lk-group-pick${open ? '' : ' is-hidden'}`}>{head}</div>}
-        <Switch on={open} onChange={toggle} label={title} />
+        <Switch on={open} mixed={mixed} onChange={toggle} label={title} />
       </header>
       <Collapse open={open}>
         <div className="lk-group-body">{children}</div>

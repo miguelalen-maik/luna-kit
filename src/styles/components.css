@@ -72,6 +72,8 @@
 .lk-switch span { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-text-secondary); transition: transform 0.15s; }
 .lk-switch.is-on { background: var(--color-accent-blue); }
 .lk-switch.is-on span { transform: translateX(14px); background: var(--gray-50); }
+.lk-switch.is-mixed { background: color-mix(in srgb, var(--color-accent-blue) 45%, var(--color-border-default)); }
+.lk-switch.is-mixed span { transform: translateX(7px); background: var(--gray-50); }
 .lk-switch:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .lk-switch:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -86,6 +88,9 @@
   border: 1px solid var(--color-border-default); border-radius: var(--radius-md); color: var(--color-text-primary);
   font-size: var(--font-size-sm); padding: 4px 8px; text-align: left; white-space: nowrap; overflow: hidden;
 }
+.lk-slider.is-mixed .lk-slider-value { font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.lk-slider.is-mixed input[type='range'] { opacity: 0.55; }
+.lk-slider.is-mixed input[type='range']:hover { opacity: 1; }
 .lk-slider input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; margin: 0; background: transparent; cursor: grab; }
 .lk-slider input[type='range']:active { cursor: grabbing; }
 .lk-slider input[type='range']::-webkit-slider-runnable-track {
