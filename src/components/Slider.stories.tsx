@@ -19,3 +19,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const ConUnidad: Story = { name: 'Con unidad', args: { label: 'Ángulo', value: 12, min: -45, max: 45, unit: '°' } }
 export const SinEtiqueta: Story = { name: 'Sin etiqueta', args: { bare: true } }
+/** Cuando el control vale para varias cosas con valores distintos. Al moverlo, se igualan. */
+export const Varios: Story = { args: { mixed: true } }

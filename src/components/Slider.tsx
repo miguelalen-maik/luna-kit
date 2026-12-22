@@ -11,16 +11,17 @@ export type SliderProps = {
   onChange: (value: number) => void
   /** sin la fila con etiqueta: solo caja de valor + pista */
   bare?: boolean
+  /** el control vale para varias cosas con valores distintos: la caja dice "Varios" hasta que se mueve */
+  mixed?: boolean
 }
 
 /** Slider (Figma: componente `slider`, node 12:114). Caja con el valor + pista con relleno. */
-export function Slider({ label, value, min, max, step = 1, unit = '', onChange, bare }: SliderProps) {
+export function Slider({ label, value, min, max, step = 1, unit = '', onChange, bare, mixed }: SliderProps) {
   const pct = ((value - min) / (max - min)) * 100
   const control = (
-    <div className="lk-slider">
+    <div className={`lk-slider${mixed ? ' is-mixed' : ''}`}>
       <span className="lk-slider-value">
-        {value}
-        {unit}
+        {mixed ? 'Varios' : `${value}${unit}`}
       </span>
       <input
         type="range"
@@ -29,6 +30,7 @@ export function Slider({ label, value, min, max, step = 1, unit = '', onChange, 
         step={step}
         value={value}
         aria-label={label}
+        aria-valuetext={mixed ? 'Varios' : undefined}
         style={{ ['--pct' as string]: `${pct}%` }}
         onChange={e => onChange(Number(e.target.value))}
       />

@@ -17,3 +17,5 @@ type Story = StoryObj<typeof meta>
 
 export const Apagado: Story = {}
 export const Encendido: Story = { args: { on: true } }
+/** Encendido solo en parte de lo que se edita a la vez. Al pulsarlo se enciende en todo. */
+export const Mixto: Story = { args: { mixed: true } }
