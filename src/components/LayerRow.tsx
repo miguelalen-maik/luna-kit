@@ -21,7 +21,7 @@ export type LayerRowProps = {
   grip?: ButtonHTMLAttributes<HTMLButtonElement>
 }
 
-/** Fila de capa (Figma: componente `layer-row`). Tirador, tipo, nombre y botones de ver y bloquear. */
+/** Fila de capa (Figma: componente `LayerRow`). Tirador, tipo, nombre y botones de ver y bloquear. */
 export function LayerRow({ name, meta, icon, selected, hidden, locked, dragging, onSelect, onToggleHidden, onToggleLocked, grip }: LayerRowProps) {
   const cls = ['lk-layer', selected && 'is-selected', hidden && 'is-hidden', locked && 'is-locked', dragging && 'is-dragging'].filter(Boolean).join(' ')
   return (

@@ -9,7 +9,7 @@ const meta = {
   args: { name: 'Titular', meta: 'Por letras · Temblar', icon: TextT, selected: false, hidden: false, locked: false, dragging: false, grip: {}, onSelect: () => {}, onToggleHidden: () => {}, onToggleLocked: () => {} },
   argTypes: { icon: { control: false }, grip: { control: false } },
   decorators: [Story => <div style={{ width: 280, padding: 12, background: 'var(--color-bg-surface)' }}><Story /></div>],
-  parameters: { docs: { description: { component: 'Fila de una lista de capas: tirador para ordenar, tipo, nombre y botones de bloquear y ver. Esos botones salen al pasar el ratón, con la capa elegida o si están puestos. Lo usa Luna Motion. Figma: `layer-row`.' } } },
+  parameters: { docs: { description: { component: 'Fila de una lista de capas: tirador para ordenar, tipo, nombre y botones de bloquear y ver. Esos botones salen al pasar el ratón, con la capa elegida o si están puestos. Lo usa Luna Motion. Figma: `LayerRow`.' } } },
   render: function Render(args) {
     const [{ selected, hidden, locked }, update] = useArgs()
     return <LayerRow {...args} onSelect={() => update({ selected: !selected })} onToggleHidden={() => update({ hidden: !hidden })} onToggleLocked={() => update({ locked: !locked })} />

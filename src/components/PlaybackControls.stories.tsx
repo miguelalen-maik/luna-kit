@@ -7,7 +7,7 @@ const meta = {
   component: PlaybackControls,
   args: { playing: false, time: '1,50 s', disabled: false, onToggle: () => {}, onStep: () => {} },
   decorators: [Story => <div style={{ padding: 12, background: 'var(--color-bg-surface)' }}><Story /></div>],
-  parameters: { docs: { description: { component: 'Reproducir o pausar y pasar de fotograma en fotograma, con contador opcional. Figma: `playback-controls`.' } } },
+  parameters: { docs: { description: { component: 'Reproducir o pausar y pasar de fotograma en fotograma, con contador opcional. Figma: `PlaybackControls`.' } } },
   render: function Render(args) {
     const [{ playing }, update] = useArgs()
     return <PlaybackControls {...args} onToggle={() => update({ playing: !playing })} />

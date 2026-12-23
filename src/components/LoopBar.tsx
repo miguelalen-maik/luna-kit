@@ -16,7 +16,7 @@ export type LoopBarProps = {
 }
 
 /**
- * Barra del bucle (Figma: componente `loop-bar`). Enseña por dónde va y deja moverse por ella.
+ * Barra del bucle (Figma: componente `LoopBar`). Enseña por dónde va y deja moverse por ella.
  * Teclado: ← → un fotograma, Mayús = 10, Inicio y Fin.
  */
 export function LoopBar({ frame, frames, label = 'Posición en el bucle', valueText, onSeek, onSeekStart, onSeekEnd }: LoopBarProps) {

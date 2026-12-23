@@ -7,7 +7,7 @@ const meta = {
   component: LoopBar,
   args: { frame: 18, frames: 48, onSeek: () => {} },
   decorators: [Story => <div style={{ width: 420, padding: 12, background: 'var(--color-bg-surface)' }}><Story /></div>],
-  parameters: { docs: { description: { component: 'Barra de un bucle: enseña por dónde va y deja arrastrar o moverse con las flechas. Lleva una marca por fotograma (hasta 150). Al pasarse por un lado con el teclado se entra por el otro. Figma: `loop-bar`.' } } },
+  parameters: { docs: { description: { component: 'Barra de un bucle: enseña por dónde va y deja arrastrar o moverse con las flechas. Lleva una marca por fotograma (hasta 150). Al pasarse por un lado con el teclado se entra por el otro. Figma: `LoopBar`.' } } },
   render: function Render(args) {
     const [, update] = useArgs()
     return <LoopBar {...args} onSeek={frame => update({ frame })} />

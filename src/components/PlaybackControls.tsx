@@ -12,7 +12,7 @@ export type PlaybackControlsProps = {
   disabled?: boolean
 }
 
-/** Controles de reproducción (Figma: componente `playback-controls`). Fotograma anterior, reproducir o pausar y fotograma siguiente. */
+/** Controles de reproducción (Figma: componente `PlaybackControls`). Fotograma anterior, reproducir o pausar y fotograma siguiente. */
 export function PlaybackControls({ playing, onToggle, onStep, time, disabled }: PlaybackControlsProps) {
   return (
     <div className="lk-playback" role="group" aria-label="Reproducción">
