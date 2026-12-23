@@ -40,3 +40,5 @@ const iconOptions = [
 ]
 export const Iconos: Story = { args: { label: 'Forma', value: 'c', icons: true, options: iconOptions } }
 export const Compacto: Story = { args: { label: 'Forma', value: 's', icons: true, compact: true, options: iconOptions } }
+/** Texto de 12 px, para paneles estrechos y ventanas. */
+export const Pequeno: Story = { name: 'Pequeño', args: { size: 'sm' } }

@@ -14,7 +14,7 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
   danger?: boolean
 }
 
-/** Botón cuadrado solo con icono. Para mostrar el nombre al pasar, envuélvelo en un `Tooltip`. */
+/** Botón cuadrado solo con icono. Si tiene que enseñar su nombre al pasar el ratón, usa `ToolButton`. */
 export function IconButton({ icon, label, size = 'md', ghost, danger, className, type = 'button', ...rest }: IconButtonProps) {
   const cls = ['lk-icon-btn', `lk-icon-btn--${size}`, ghost && 'lk-icon-btn--ghost', danger && 'lk-icon-btn--danger', className].filter(Boolean).join(' ')
   return (

@@ -12,13 +12,15 @@ export type SegmentedProps<T extends string> = {
   icons?: boolean
   /** versión pequeña de iconos para cabeceras */
   compact?: boolean
+  /** sm: texto de 12 px, para paneles estrechos */
+  size?: 'sm' | 'md'
   /** sin la fila con etiqueta */
   bare?: boolean
 }
 
 /** Control segmentado (Figma: componente `segment`, node 12:105). Una sola opción activa. */
-export function Segmented<T extends string>({ label, value, options, onChange, icons, compact, bare }: SegmentedProps<T>) {
-  const cls = ['lk-segmented', icons && 'lk-segmented--icons', compact && 'lk-segmented--compact'].filter(Boolean).join(' ')
+export function Segmented<T extends string>({ label, value, options, onChange, icons, compact, size = 'md', bare }: SegmentedProps<T>) {
+  const cls = ['lk-segmented', icons && 'lk-segmented--icons', compact && 'lk-segmented--compact', size === 'sm' && 'lk-segmented--sm'].filter(Boolean).join(' ')
   const control = (
     <div className={cls} role="radiogroup" aria-label={label}>
       {options.map(o => (
@@ -37,5 +39,5 @@ export function Segmented<T extends string>({ label, value, options, onChange, i
       ))}
     </div>
   )
-  return bare || compact ? control : <Row label={label}>{control}</Row>
+  return bare || compact ? control : <Row label={label} size={size}>{control}</Row>
 }

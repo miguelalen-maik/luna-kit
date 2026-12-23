@@ -9,7 +9,7 @@ const config: StorybookConfig = {
   // orden del menú lateral
   storySorts: [
     {
-      order: ['Empieza aquí', ['Introducción', 'Cómo usarlo', 'Cómo actualizar'], 'Fundamentos', ['Color', 'Temas', 'Tipografía', 'Espaciado', 'Radios', 'Iconografía'], 'Componentes'],
+      order: ['Empieza aquí', ['Introducción', 'Cómo usarlo', 'Hacer una app Luna', 'Cómo actualizar'], 'Fundamentos', ['Color', 'Temas', 'Tipografía', 'Espaciado', 'Radios', 'Iconografía'], 'Componentes'],
     },
   ],
 }
