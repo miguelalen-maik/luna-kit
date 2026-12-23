@@ -16,7 +16,7 @@ Primera app que lo usa: LunaType Lab (repo `programa-fuentes`).
 ## Estructura
 
 ```
-tokens/tokens.json        tokens exportados de Figma (fuente de verdad)
+tokens/tokens.json        tokens exportados de Luna Design System en Figma, que es la fuente de verdad
 scripts/                  generador de tokens.css y copia de CSS a dist
 src/styles/tokens.css     variables CSS (generado, no editar a mano)
 src/styles/components.css estilos de componentes (clases lk-*)
