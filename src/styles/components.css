@@ -530,6 +530,7 @@
   .lk-panel-body { grid-row: 4; padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); }
   .lk-panel-foot { grid-row: 5; padding-block: var(--space-2) max(var(--space-2), env(safe-area-inset-bottom)); }
   .lk-workspace-main ~ .lk-panel > :is(.lk-panel-body, .lk-panel-foot) { grid-column: 2; }
+  .lk-panel:not(:has(> .lk-panel-foot)) ~ .lk-panel > .lk-panel-foot { grid-column: 1 / -1; }
 }
 /* móvil: un panel cada vez; Exportar no se esconde nunca */
 @media (max-width: 600px) {
