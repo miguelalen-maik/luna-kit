@@ -17,6 +17,8 @@ type Props = {
   className?: string
   onClick?: () => void
   disabled?: boolean
+  /** para botones que se quedan pulsados */
+  pressed?: boolean
   /** contenido largo (lista de atajos); si no, se muestra text */
   content?: ReactNode
 }
@@ -24,7 +26,7 @@ type Props = {
 // pequeño retardo para que no salten al pasar el ratón de camino a otro sitio
 const DELAY = 450
 
-export function Tooltip({ text, children, label, shortcut, className, onClick, disabled, content }: Props) {
+export function Tooltip({ text, children, label, shortcut, className, onClick, disabled, pressed, content }: Props) {
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const id = useId()
@@ -60,6 +62,7 @@ export function Tooltip({ text, children, label, shortcut, className, onClick, d
         aria-label={label ?? (onClick ? text : 'Más información')}
         aria-keyshortcuts={shortcut}
         aria-disabled={disabled || undefined}
+        aria-pressed={pressed}
         onClick={disabled ? undefined : onClick}
         aria-describedby={open ? id : undefined}
         onMouseEnter={() => {

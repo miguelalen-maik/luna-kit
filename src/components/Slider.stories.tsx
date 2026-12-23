@@ -21,3 +21,5 @@ export const ConUnidad: Story = { name: 'Con unidad', args: { label: 'Ángulo', 
 export const SinEtiqueta: Story = { name: 'Sin etiqueta', args: { bare: true } }
 /** Cuando el control vale para varias cosas con valores distintos. Al moverlo, se igualan. */
 export const Varios: Story = { args: { mixed: true } }
+/** Solo la pista, para barras de herramientas: el zoom de la línea de tiempo. */
+export const SoloPista: Story = { name: 'Solo pista', args: { label: 'Zoom', bare: true, showValue: false } }
