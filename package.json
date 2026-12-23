@@ -1,6 +1,6 @@
 {
   "name": "luna-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Luna Kit: sistema de diseño de las apps de alendeluna (tokens, componentes React y Storybook)",
   "type": "module",
   "private": true,
