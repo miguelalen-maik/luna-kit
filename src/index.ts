@@ -36,5 +36,7 @@ export { Select, type SelectProps, type SelectOption } from './components/Select
 export { Notice, type NoticeProps } from './components/Notice'
 export { ZoomControl, type ZoomControlProps } from './components/ZoomControl'
 export { OptionCard, type OptionCardProps } from './components/OptionCard'
-export { Dialog, type DialogProps } from './components/Dialog'
 export { DataTable, type DataTableProps, type DataTableColumn } from './components/DataTable'
+export { Brand, type BrandProps } from './components/Brand'
+export { LunaMark } from './components/LunaMark'
+export { Workspace, Panel, type WorkspaceProps, type PanelProps } from './components/Workspace'
