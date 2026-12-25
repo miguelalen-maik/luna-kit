@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Plus, Scissors, Sparkle, SpeakerHigh, Trash } from '@phosphor-icons/react'
+import { DotsNine, Note, Palette, PenNib, Plus, Printer, Scissors, Sparkle, SpeakerHigh, Trash } from '@phosphor-icons/react'
 import { ActionBar, ActionBarItem } from './ActionBar'
 
 const no = () => {}
@@ -28,3 +29,16 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 /** Sin clip elegido solo queda Añadir. */
 export const Desactivadas: Story = { args: { children: items(true) } }
+/** Si la barra cambia de sección, la abierta va en rosa. */
+export const Seleccionada: Story = {
+  render: function Render() {
+    const [on, setOn] = useState('Impresión')
+    return (
+      <ActionBar label="Secciones">
+        {([['Impresión', Printer], ['Línea', PenNib], ['Grano', DotsNine], ['Papel', Note], ['Color', Palette]] as const).map(([t, icon]) => (
+          <ActionBarItem key={t} icon={icon} text={t} selected={t === on} onClick={() => setOn(t)} />
+        ))}
+      </ActionBar>
+    )
+  },
+}

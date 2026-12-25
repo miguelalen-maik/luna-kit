@@ -23,3 +23,5 @@ export const SinEtiqueta: Story = { name: 'Sin etiqueta', args: { bare: true } }
 export const Varios: Story = { args: { mixed: true } }
 /** Solo la pista, para barras de herramientas: el zoom de la línea de tiempo. */
 export const SoloPista: Story = { name: 'Solo pista', args: { label: 'Zoom', bare: true, showValue: false } }
+/** Para móvil: se ve igual y responde en 44 px de alto. Si el dedo va en vertical, la página hace scroll y el valor no cambia. */
+export const Grande: Story = { args: { label: 'Separación', size: 'lg' } }

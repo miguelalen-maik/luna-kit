@@ -42,3 +42,5 @@ export const Iconos: Story = { args: { label: 'Forma', value: 'c', icons: true, 
 export const Compacto: Story = { args: { label: 'Forma', value: 's', icons: true, compact: true, options: iconOptions } }
 /** Texto de 12 px, para paneles estrechos y ventanas. */
 export const Pequeno: Story = { name: 'Pequeño', args: { size: 'sm' } }
+/** Para móvil: 44 px de alto. */
+export const Grande: Story = { args: { label: 'Sigue', value: 'contorno', size: 'lg', options: [{ value: 'contorno', label: 'Contorno' }, { value: 'eje', label: 'Eje' }] } }

@@ -71,6 +71,7 @@
   --color-accent-pink: var(--pink-400);
   --color-accent-pink-soft: var(--pink-200);
   --color-accent-pink-strong: var(--pink-600);
+  --color-accent-pink-text: var(--pink-400);
   --color-focus-ring: var(--blue-500);
   --color-overlay-scrim: var(--black-a60);
   --color-tooltip-bg: var(--gray-950);
@@ -97,6 +98,7 @@
   --color-accent-pink: var(--pink-400);
   --color-accent-pink-soft: var(--pink-200);
   --color-accent-pink-strong: var(--pink-600);
+  --color-accent-pink-text: var(--pink-600);
   --color-focus-ring: var(--blue-500);
   --color-overlay-scrim: var(--black-a60);
   --color-tooltip-bg: var(--white);

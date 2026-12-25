@@ -9,13 +9,19 @@ export type ColorFieldProps = {
   onChange: (hex: string) => void
   /** hacia dónde prefiere abrirse el selector (si no cabe, se da la vuelta y se mete en la ventana) */
   placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
+  /** lg: la misma muestra, que responde en 44 px de alto, para el dedo */
+  size?: 'md' | 'lg'
+  /** en vez de abrir el panel flotante, avisa. Para móvil, con un `ColorPicker layout="sheet"` debajo de las muestras */
+  onSelect?: () => void
+  /** con `onSelect`: es el color que se está editando */
+  selected?: boolean
 }
 
 /**
  * Campo de color (Figma: `color-field`): muestra de 28 px + etiqueta. Al pulsar abre el ColorPicker en un panel flotante.
  * Se cierra con Esc, con un clic fuera o volviendo a pulsar la muestra; el foco vuelve a la muestra.
  */
-export function ColorField({ label, value, onChange, placement = 'bottom-start' }: ColorFieldProps) {
+export function ColorField({ label, value, onChange, placement = 'bottom-start', size = 'md', onSelect, selected = false }: ColorFieldProps) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const btn = useRef<HTMLButtonElement>(null)
@@ -69,17 +75,18 @@ export function ColorField({ label, value, onChange, placement = 'bottom-start' 
       <button
         ref={btn}
         type="button"
-        className="lk-swatch-btn"
-        aria-haspopup="dialog"
-        aria-expanded={open}
+        className={`lk-swatch-btn${size === 'lg' ? ' lk-swatch-btn--lg' : ''}${onSelect && selected ? ' is-selected' : ''}`}
+        aria-haspopup={onSelect ? undefined : 'dialog'}
+        aria-expanded={onSelect ? undefined : open}
+        aria-pressed={onSelect ? selected : undefined}
         aria-controls={open ? id : undefined}
-        onClick={() => { setPos({ visibility: 'hidden' }); setOpen(o => !o) }}
+        onClick={() => { if (onSelect) return onSelect(); setPos({ visibility: 'hidden' }); setOpen(o => !o) }}
       >
         <span className="lk-swatch" style={{ background: value }} aria-hidden="true" />
         <span className="lk-swatch-label">{label}</span>
         <span className="lk-visually-hidden">{`, ${value}`}</span>
       </button>
-      {open && (
+      {open && !onSelect && (
         <div ref={pop} id={id} className="lk-color-pop lk-color-pop--floating" style={pos} role="dialog" aria-label={label}>
           <ColorPicker value={value} onChange={onChange} label={label} />
         </div>

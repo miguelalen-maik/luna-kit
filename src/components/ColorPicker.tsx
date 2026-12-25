@@ -8,6 +8,8 @@ export type ColorPickerProps = {
   onChange: (hex: string) => void
   /** nombre accesible del selector, p. ej. "Color de las letras" */
   label?: string
+  /** card: 320 px, para el panel flotante · sheet: a todo el ancho y más bajo, para `BottomSheet` */
+  layout?: 'card' | 'sheet'
   className?: string
 }
 
@@ -21,7 +23,7 @@ const fromHex = (hex: string): Hsv | null => {
  * Todo va sincronizado: mover cualquier parte actualiza las demás. El tema cambia el aspecto, nunca el color.
  * Teclado: en el área, ← → saturación y ↑ ↓ brillo; en la barra, ← → tono. Mayús = pasos de 10.
  */
-export function ColorPicker({ value, onChange, label = 'Selector de color', className }: ColorPickerProps) {
+export function ColorPicker({ value, onChange, label = 'Selector de color', layout = 'card', className }: ColorPickerProps) {
   // HSV interno: así el tono no se pierde al pasar por grises o negro
   const [hsv, setHsv] = useState<Hsv>(() => fromHex(value) ?? { h: 0, s: 0, v: 0 })
   const hex = rgbToHex(hsvToRgb(hsv))
@@ -49,7 +51,7 @@ export function ColorPicker({ value, onChange, label = 'Selector de color', clas
   const hue = `hsl(${hsv.h} 100% 50%)`
 
   return (
-    <div className={['lk-color', className].filter(Boolean).join(' ')} role="group" aria-label={label}>
+    <div className={['lk-color', layout === 'sheet' && 'lk-color--sheet', className].filter(Boolean).join(' ')} role="group" aria-label={label}>
       <SatArea hsv={hsv} hue={hue} hex={hex} onChange={commit} />
       <HueBar hsv={hsv} hue={hue} onChange={commit} />
       <div className="lk-color-fields">

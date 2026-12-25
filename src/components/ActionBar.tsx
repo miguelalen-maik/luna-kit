@@ -8,12 +8,14 @@ export type ActionBarItemProps = {
   text: string
   onClick: () => void
   disabled?: boolean
+  /** la sección abierta, en rosa. Solo si la barra cambia de sección; en acciones sueltas no se pone */
+  selected?: boolean
 }
 
 /** Acción de `ActionBar` (Figma: `ActionBarItem`): icono de 20 px y nombre, con 56 px de alto para el dedo. */
-export function ActionBarItem({ icon, text, onClick, disabled }: ActionBarItemProps) {
+export function ActionBarItem({ icon, text, onClick, disabled, selected }: ActionBarItemProps) {
   return (
-    <button type="button" className="lk-action" disabled={disabled} onClick={onClick}>
+    <button type="button" className={`lk-action${selected ? ' is-selected' : ''}`} aria-pressed={selected} disabled={disabled} onClick={onClick}>
       <Icon icon={icon} size={20} />
       {text}
     </button>

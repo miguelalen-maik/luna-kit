@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useArgs } from 'storybook/preview-api'
 import { useState } from 'react'
+import { BottomSheet } from './BottomSheet'
 import { ColorPicker } from './ColorPicker'
 import { ColorField } from './ColorField'
 
@@ -59,6 +60,29 @@ export const CampoDeColor: Story = {
           <ColorField label="Fondo" value={paper} onChange={setPaper} />
         </div>
         <div style={{ background: paper, color: ink, padding: 24, borderRadius: 6, fontFamily: 'var(--font-sans)', fontSize: 32, width: 320 }}>Aa Remix</div>
+      </div>
+    )
+  },
+}
+
+/** Para móvil, dentro de `BottomSheet`: las muestras eligen qué color se edita y el selector va debajo, a todo el ancho. */
+export const EnMovil: Story = {
+  name: 'En móvil',
+  decorators: [],
+  parameters: { layout: 'fullscreen' },
+  render: function Render() {
+    const [colors, setColors] = useState({ Tinta: '#E89623', 'Tinta 2': '#FF48B0', Papel: '#F4EFE4' })
+    const [on, setOn] = useState<keyof typeof colors>('Tinta')
+    return (
+      <div style={{ maxWidth: 360, margin: '0 auto' }}>
+        <BottomSheet title="Color" onClose={() => {}}>
+          <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
+            {(Object.keys(colors) as (keyof typeof colors)[]).map(k => (
+              <ColorField key={k} size="lg" label={k} value={colors[k]} onChange={() => {}} selected={k === on} onSelect={() => setOn(k)} />
+            ))}
+          </div>
+          <ColorPicker key={on} layout="sheet" label={on} value={colors[on]} onChange={hex => setColors(c => ({ ...c, [on]: hex }))} />
+        </BottomSheet>
       </div>
     )
   },

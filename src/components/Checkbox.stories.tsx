@@ -18,3 +18,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Marcado: Story = { args: { checked: true } }
 export const Desactivado: Story = { args: { disabled: true } }
+/** Para móvil: se ve igual y responde en 44 px de alto. */
+export const Grande: Story = { args: { checked: true, size: 'lg', children: 'Conservar masas negras' } }
