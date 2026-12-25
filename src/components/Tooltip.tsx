@@ -17,6 +17,8 @@ type Props = {
   className?: string
   onClick?: () => void
   disabled?: boolean
+  /** para botones que se quedan pulsados */
+  pressed?: boolean
   /** contenido largo (lista de atajos); si no, se muestra text */
   content?: ReactNode
 }
@@ -24,7 +26,7 @@ type Props = {
 // pequeño retardo para que no salten al pasar el ratón de camino a otro sitio
 const DELAY = 450
 
-export function Tooltip({ text, children, label, shortcut, className, onClick, disabled, content }: Props) {
+export function Tooltip({ text, children, label, shortcut, className, onClick, disabled, pressed, content }: Props) {
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const id = useId()
@@ -32,6 +34,14 @@ export function Tooltip({ text, children, label, shortcut, className, onClick, d
   const tip = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState({ top: 0, left: 0, arrow: 'top' as 'top' | 'bottom', ax: 0 })
+
+  // abierto con el dedo no hay ratón que salga: se cierra al tocar en cualquier parte
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    window.addEventListener('pointerdown', close)
+    return () => window.removeEventListener('pointerdown', close)
+  }, [open])
 
   useLayoutEffect(() => {
     if (!open || !ref.current || !tip.current) return
@@ -60,13 +70,16 @@ export function Tooltip({ text, children, label, shortcut, className, onClick, d
         aria-label={label ?? (onClick ? text : 'Más información')}
         aria-keyshortcuts={shortcut}
         aria-disabled={disabled || undefined}
-        onClick={disabled ? undefined : onClick}
+        aria-pressed={pressed}
+        // sin acción propia (la «i» de ayuda), pulsar enseña el texto: con el dedo no hay otra forma
+        onClick={disabled ? undefined : (onClick ?? (() => setOpen(true)))}
         aria-describedby={open ? id : undefined}
-        onMouseEnter={() => {
+        onPointerEnter={e => {
+          if (e.pointerType === 'touch') return // si no, saldría después de cada toque
           window.clearTimeout(timer.current)
           timer.current = window.setTimeout(() => setOpen(true), DELAY)
         }}
-        onMouseLeave={() => {
+        onPointerLeave={() => {
           window.clearTimeout(timer.current)
           setOpen(false)
         }}

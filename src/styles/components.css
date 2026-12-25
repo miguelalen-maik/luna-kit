@@ -39,11 +39,14 @@
   background: transparent; border: 1px solid var(--color-border-subtle); color: var(--color-text-secondary); cursor: pointer;
 }
 .lk-icon-btn--sm { width: 24px; height: 24px; }
+.lk-icon-btn--lg { width: 44px; height: 44px; }
 .lk-icon-btn--ghost { border-color: transparent; }
-.lk-icon-btn:hover:not(:disabled) { color: var(--color-text-primary); background: var(--color-bg-element); border-color: var(--color-border-default); }
-.lk-icon-btn--ghost:hover:not(:disabled) { border-color: transparent; }
+.lk-icon-btn--border { border-color: var(--color-border-default); }
+.lk-icon-btn.is-active { color: var(--color-text-primary); }
+.lk-icon-btn:hover:not(:disabled, [aria-disabled='true']) { color: var(--color-text-primary); background: var(--color-bg-element); border-color: var(--color-border-default); }
+.lk-icon-btn--ghost:hover:not(:disabled, [aria-disabled='true']) { border-color: transparent; }
 .lk-icon-btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 1px; }
-.lk-icon-btn:disabled { opacity: 0.35; cursor: default; }
+.lk-icon-btn:is(:disabled, [aria-disabled='true']) { opacity: 0.35; cursor: default; }
 /* Accents/Red de Figma; aún no es token */
 .lk-icon-btn--danger { color: #ff383c; }
 
@@ -81,9 +84,13 @@
 .lk-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: var(--space-2); font-family: var(--font-sans); }
 .lk-row-label { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
 .lk-row-control { min-width: 0; }
+.lk-row-control--end { display: flex; justify-content: flex-end; }
+.lk-row--sm { grid-template-columns: 60px minmax(0, 1fr); min-height: 20px; }
+.lk-row--sm .lk-row-label { font-size: var(--font-size-xs); }
 
 /* ---------- slider (Figma 12:114) ---------- */
 .lk-slider { display: grid; grid-template-columns: 58px 1fr; gap: var(--space-3); align-items: center; font-family: var(--font-sans); }
+.lk-slider--track { grid-template-columns: minmax(0, 1fr); }
 .lk-slider-value {
   border: 1px solid var(--color-border-default); border-radius: var(--radius-md); color: var(--color-text-primary);
   font-size: var(--font-size-sm); padding: 4px 8px; text-align: left; white-space: nowrap; overflow: hidden;
@@ -110,7 +117,7 @@
 .lk-slider input[type='range']:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 4px; border-radius: 2px; }
 
 /* ---------- segmented (Figma 12:105) ---------- */
-.lk-segmented { display: flex; width: 100%; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 3px; gap: 3px; font-family: var(--font-sans); }
+.lk-segmented { display: flex; box-sizing: border-box; width: 100%; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 3px; gap: 3px; font-family: var(--font-sans); }
 .lk-segmented button {
   flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: var(--color-text-muted); border-radius: 3px;
   font: inherit; font-size: var(--font-size-sm); padding: 2px 6px; cursor: pointer;
@@ -121,6 +128,7 @@
 .lk-segmented button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 0; }
 .lk-segmented:not(.lk-segmented--icons):has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
 .lk-segmented--icons button { display: inline-flex; align-items: center; justify-content: center; padding-top: 5px; padding-bottom: 5px; }
+.lk-segmented--sm button { font-size: var(--font-size-xs); }
 .lk-segmented--compact { width: auto; padding: 2px; gap: 2px; }
 .lk-segmented--compact button { flex: none; width: 26px; height: 22px; padding: 0; }
 .lk-segmented--compact svg { width: 15px; height: 15px; }
@@ -251,3 +259,163 @@
 }
 .lk-color-pop--floating { position: fixed; }
 .lk-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- timeline (línea de tiempo) ---------- */
+.lk-timeline { min-width: 0; background: var(--color-bg-surface); font-family: var(--font-sans); font-size: var(--font-size-xs); color: var(--color-text-primary); }
+.lk-timeline-bar { display: flex; align-items: center; gap: var(--space-1); height: 40px; padding: 0 var(--space-3); }
+.lk-timeline-sep { width: 1px; height: 16px; margin: 0 var(--space-2); background: var(--color-border-default); }
+.lk-timeline-scroll { position: relative; overflow-x: auto; overflow-y: hidden; background: var(--color-bg-inset); }
+.lk-timeline-lane { position: relative; height: 112px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-x; }
+.lk-timeline-track { position: relative; height: 72px; margin-top: var(--space-1); }
+.lk-timeline-track .lk-clip { position: absolute; top: 0; left: 0; }
+.lk-timeline-slot { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 1px dashed var(--color-accent-pink); border-radius: var(--radius-lg); }
+.is-move .lk-clip:not(.is-dragging) { transition: transform 0.16s ease-out; }
+.is-move .lk-clip.is-dragging { cursor: grabbing; opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { .is-move .lk-clip:not(.is-dragging) { transition: none; } }
+
+.lk-ruler { position: relative; height: 24px; overflow: hidden; color: var(--color-text-secondary); font-family: var(--font-sans); font-size: var(--font-size-2xs); font-variant-numeric: tabular-nums; cursor: ew-resize; touch-action: none; }
+.lk-ruler span { position: absolute; top: 0; box-sizing: border-box; height: 100%; padding: var(--space-1) 0 0 var(--space-1); border-left: 1px solid var(--color-border-default); }
+.lk-ruler .is-out { opacity: 0.5; }
+
+.lk-clip {
+  position: relative; box-sizing: border-box; height: 72px; overflow: hidden; cursor: grab;
+  background: var(--color-bg-element); border-radius: var(--radius-lg); color: var(--color-text-primary);
+  font-family: var(--font-sans); font-size: var(--font-size-xs);
+}
+.lk-clip.is-dragging { z-index: 2; }
+.lk-clip.is-selected::after { content: ''; position: absolute; inset: 0; z-index: 1; border: 2px solid var(--color-accent-pink); border-radius: inherit; pointer-events: none; }
+.lk-clip-hit { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; border-radius: inherit; cursor: inherit; outline: none; }
+/* por dentro, porque el clip recorta lo que sobresale, y por encima del borde de selección */
+.lk-clip-hit:focus-visible { z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 2px var(--color-focus-ring); }
+.lk-clip-film { position: absolute; inset: 24px 0 0; overflow: hidden; }
+.lk-clip-film img { position: absolute; top: 0; height: 100%; object-fit: cover; pointer-events: none; }
+.lk-clip-label { position: absolute; top: 0; left: 0; box-sizing: border-box; max-width: 100%; height: 24px; display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-3); }
+.lk-clip-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lk-clip-grip { position: absolute; z-index: 2; top: 0; bottom: 0; width: 10px; max-width: 34%; cursor: ew-resize; touch-action: none; }
+.lk-clip-grip--in { left: 0; }
+.lk-clip-grip--out { right: 0; }
+.lk-clip.is-selected .lk-clip-grip { background: var(--color-accent-pink); }
+.lk-clip.is-selected .lk-clip-grip::before { content: ''; position: absolute; top: 50%; left: 50%; width: 2px; height: 16px; margin: -8px 0 0 -1px; border-radius: var(--radius-sm); background: var(--gray-950); }
+/* para el dedo: el tirador se ve de 20 px pero responde en 44, hacia dentro del clip */
+.lk-clip--touch:not(.is-selected) .lk-clip-grip, .lk-clip--touch.is-moving .lk-clip-grip { display: none; }
+.lk-clip--touch.is-selected .lk-clip-grip { width: 44px; background: none; }
+.lk-clip--touch .lk-clip-grip::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: min(20px, 100%); background: var(--color-accent-pink); }
+.lk-clip--touch .lk-clip-grip--out::after { left: auto; right: 0; }
+.lk-clip--touch.is-selected .lk-clip-grip::before { z-index: 1; left: min(10px, 50%); }
+.lk-clip--touch.is-selected .lk-clip-grip--out::before { left: auto; right: min(10px, 50%); margin-right: -1px; }
+.lk-clip--touch.is-selected:not(.is-moving) .lk-clip-label { padding: 0 var(--space-6); }
+.lk-clip--touch.is-moving { translate: 0 -8px; box-shadow: 0 12px 32px rgb(0 0 0 / 0.6); }
+.is-move .lk-clip--touch.is-dragging { opacity: 1; }
+
+.lk-playhead { position: absolute; z-index: 3; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--color-text-primary); pointer-events: none; }
+.lk-playhead::before { content: ''; position: absolute; top: 0; left: -4px; width: 10px; height: 12px; border-radius: var(--radius-sm) var(--radius-sm) var(--radius-xl) var(--radius-xl); background: inherit; }
+
+/* ---------- transport (controles de reproducción) ---------- */
+.lk-transport { display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: 44px; font-family: var(--font-sans); font-size: var(--font-size-xs); }
+.lk-transport-clock { margin-left: var(--space-2); color: var(--color-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lk-transport--touch .lk-transport-clock { margin-left: 0; }
+.lk-transport-clock b { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* ---------- dice button ---------- */
+.lk-dice { display: grid; transition: rotate 0.3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .lk-dice { transition: none; } }
+
+/* ---------- number field y size field ---------- */
+.lk-number {
+  box-sizing: border-box; width: 64px; height: 28px; padding: 0 var(--space-1-5); text-align: center;
+  font-family: var(--font-sans); font-size: var(--font-size-xs); font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary); background: var(--color-bg-inset); border: 1px solid var(--color-border-default); border-radius: var(--radius-md);
+}
+.lk-number:focus { outline: none; border-color: var(--color-focus-ring); }
+.lk-size { display: flex; align-items: center; gap: var(--space-0-5); width: 100%; }
+.lk-size .lk-number { flex: 1; min-width: 0; width: 0; }
+
+/* ---------- progress ---------- */
+.lk-progress { display: flex; flex-direction: column; gap: var(--space-1-5); font-family: var(--font-sans); font-size: var(--font-size-xs); color: var(--color-text-primary); }
+.lk-progress-text { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.lk-progress progress { appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: var(--radius-full); overflow: hidden; background: var(--color-bg-element); }
+.lk-progress progress::-webkit-progress-bar { background: var(--color-bg-element); }
+.lk-progress progress::-webkit-progress-value { background: var(--color-accent-pink); }
+.lk-progress progress::-moz-progress-bar { background: var(--color-accent-pink); }
+
+/* ---------- dialog ---------- */
+.lk-dialog {
+  box-sizing: border-box; width: min(var(--lk-dialog-width, 480px), calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; overflow: hidden;
+  color: var(--color-text-primary); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl);
+  font-family: var(--font-sans); font-size: var(--font-size-sm);
+}
+.lk-dialog--lg { --lk-dialog-width: 680px; }
+.lk-dialog::backdrop { background: var(--color-overlay-scrim); }
+.lk-dialog-in { display: flex; flex-direction: column; gap: var(--space-4); max-height: inherit; box-sizing: border-box; padding: var(--space-6); }
+.lk-dialog h2 { flex: none; margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); }
+/* el cuerpo hace scroll y el pie se ve siempre; los 3 px dejan sitio al anillo de foco */
+.lk-dialog-body { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; overflow-y: auto; margin: -3px; padding: 3px; }
+.lk-dialog-body > * { flex: none; }
+.lk-dialog-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2) var(--space-4); }
+.lk-dialog-status { flex: 1; min-width: 160px; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+.lk-dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.lk-dialog--full { width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+.lk-dialog--full .lk-dialog-in { height: 100%; padding: var(--space-1) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)); }
+.lk-dialog--full .lk-dialog-head { display: flex; flex: none; align-items: center; justify-content: space-between; height: 44px; }
+.lk-dialog--full .lk-dialog-body { flex: 1; }
+.lk-dialog--full .lk-dialog-foot { flex-direction: column; align-items: stretch; }
+.lk-dialog--full .lk-dialog-status { flex: none; }
+.lk-dialog--full .lk-dialog-actions > * { flex: 1; }
+
+/* ---------- media item ---------- */
+.lk-media { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-sans); font-size: var(--font-size-xs); color: var(--color-text-primary); }
+.lk-media-thumb { flex: none; width: 48px; height: 32px; border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-inset); }
+.lk-media-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lk-media-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-0-5); }
+.lk-media-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-media-detail { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* ---------- drop overlay ---------- */
+.lk-drop {
+  position: fixed; inset: var(--space-2); z-index: 60; display: grid; place-items: center; pointer-events: none;
+  background: var(--color-overlay-scrim); color: var(--gray-50); border: 1px dashed var(--color-accent-pink); border-radius: var(--radius-xl);
+  font-family: var(--font-sans); font-size: var(--font-size-lg);
+}
+
+/* ---------- action bar (acciones en móvil) ---------- */
+.lk-action-bar { display: flex; align-items: center; box-sizing: content-box; height: 72px; padding: 0 var(--space-2) env(safe-area-inset-bottom); background: var(--color-bg-surface); }
+.lk-action {
+  flex: 1; min-width: 0; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); padding: 0;
+  border: 0; border-radius: var(--radius-lg); background: none; color: var(--color-text-primary); cursor: pointer;
+  font-family: var(--font-sans); font-size: var(--font-size-xs); line-height: 16px; white-space: nowrap; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.lk-action:active:not(:disabled) { background: var(--color-bg-element); }
+@media (hover: hover) { .lk-action:hover:not(:disabled) { background: var(--color-bg-element); } }
+.lk-action:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+.lk-action:disabled { opacity: 0.35; cursor: default; }
+
+/* ---------- bottom sheet (panel que sube en móvil) ---------- */
+.lk-sheet {
+  display: flex; flex-direction: column; gap: var(--space-2); box-sizing: border-box; width: 100%; min-height: 0; padding: var(--space-1) 0 0;
+  background: var(--color-bg-surface); color: var(--color-text-primary); border-radius: var(--radius-xl) var(--radius-xl) 0 0; outline: none;
+  font-family: var(--font-sans); animation: lk-sheet-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes lk-sheet-in { from { transform: translateY(40px); opacity: 0; } }
+.lk-sheet-head { flex: none; display: flex; align-items: center; height: 44px; padding: 0 var(--space-4); }
+.lk-sheet-head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); }
+.lk-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)); }
+.lk-sheet-body > * { flex: none; }
+@media (prefers-reduced-motion: reduce) { .lk-sheet { animation: none; } }
+
+/* ---------- resume pill (retomar en la portada) ---------- */
+.lk-resume {
+  display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; height: 34px; padding-right: var(--space-0-5);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-full); font-family: var(--font-sans); font-size: var(--font-size-xs); color: var(--color-text-primary);
+}
+.lk-resume-go {
+  display: flex; align-items: center; gap: var(--space-1-5); min-width: 0; height: 100%; padding: 0 var(--space-1-5) 0 var(--space-3);
+  border: 0; border-radius: var(--radius-full); background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer;
+}
+.lk-resume:hover { border-color: var(--color-text-muted); }
+.lk-resume-go:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.lk-resume-go > * { flex-shrink: 0; }
+.lk-resume-go b { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--font-weight-medium); }
+/* si no cabe todo, se recorta antes el detalle que el nombre */
+.lk-resume-detail { flex-shrink: 1000; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lk-resume .lk-icon, .lk-resume-detail { color: var(--color-text-secondary); }
+.lk-resume .lk-icon-btn { border-radius: var(--radius-full); }
