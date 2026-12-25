@@ -20,5 +20,8 @@ export const Silenciado: Story = { args: { clip: muted } }
 /** Mientras se recorta, el nombre deja sitio a la duración. */
 export const Recortando: Story = { args: { selected: true, dragging: 'trim' } }
 export const SinMiniaturas: Story = { name: 'Sin miniaturas', args: { clip: { ...clip, thumbs: undefined } } }
+/** Para móvil: tiradores de 20 px con zona táctil de 44. */
+export const Tactil: Story = { name: 'Táctil', args: { touch: true, selected: true } }
+export const TactilLevantado: Story = { name: 'Táctil, levantado', args: { touch: true, selected: true, dragging: 'move' } }
 /** Con menos de 56 px no cabe el nombre y se quita. */
 export const Estrecho: Story = { args: { pxPerSecond: 8, selected: true } }

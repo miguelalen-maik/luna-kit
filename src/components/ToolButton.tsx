@@ -1,5 +1,6 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
 import { Icon } from './Icon'
+import { ICON_SIZE } from './IconButton'
 import { Tooltip } from './Tooltip'
 
 export type ToolButtonProps = {
@@ -11,8 +12,8 @@ export type ToolButtonProps = {
   shortcut?: string
   onClick: () => void
   disabled?: boolean
-  /** md 28 px · sm 24 px */
-  size?: 'sm' | 'md'
+  /** md 28 px · sm 24 px · lg 44 px, para el dedo */
+  size?: 'sm' | 'md' | 'lg'
   /** con borde en reposo */
   border?: boolean
   /** para botones que se quedan pulsados: icono en color de texto principal */
@@ -24,7 +25,7 @@ export function ToolButton({ icon, text, label, shortcut, onClick, disabled, siz
   const cls = ['lk-icon-btn', `lk-icon-btn--${size}`, border ? 'lk-icon-btn--border' : 'lk-icon-btn--ghost', active && 'is-active'].filter(Boolean).join(' ')
   return (
     <Tooltip className={cls} text={text} label={label} shortcut={shortcut} onClick={onClick} disabled={disabled} pressed={active}>
-      <Icon icon={icon} size={size === 'sm' ? 14 : 16} />
+      <Icon icon={icon} size={ICON_SIZE[size]} />
     </Tooltip>
   )
 }

@@ -18,4 +18,5 @@ type Story = StoryObj<typeof meta>
 
 export const EnPausa: Story = { name: 'En pausa' }
 export const Reproduciendo: Story = { args: { playing: true } }
+export const Tactil: Story = { name: 'Táctil', args: { touch: true } }
 export const Desactivado: Story = { args: { disabled: true, time: 0, duration: 0 } }

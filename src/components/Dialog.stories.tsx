@@ -8,6 +8,7 @@ import { Progress } from './Progress'
 import { Row } from './Row'
 import { Segmented } from './Segmented'
 import { SizeField } from './SizeField'
+import { DEMO_CLIPS } from '../stories/blocks/clips'
 
 const meta = {
   title: 'Componentes/Dialog',
@@ -54,3 +55,33 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = { args: { status: 'Listo, 12,4 MB' } }
 /** Mientras exporta no se cierra sin querer: solo con Cancelar. */
 export const Ocupada: Story = { args: { locked: true, status: <Progress label="Exportando" value={0.42} /> } }
+
+/** Para móvil: ocupa toda la pantalla, con la X arriba y el botón principal a todo lo ancho. */
+export const PantallaCompleta: Story = {
+  name: 'Pantalla completa',
+  render: function Render() {
+    const [open, setOpen] = useState(false)
+    const [preset, setPreset] = useState('web')
+    const close = () => setOpen(false)
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Abrir ventana</Button>
+        <Dialog
+          size="full"
+          title="Exportar MP4"
+          open={open}
+          onClose={close}
+          actions={
+            <Button variant="primary" size="lg" onClick={close}>
+              <Icon icon={DownloadSimple} size={18} />
+              Exportar
+            </Button>
+          }
+        >
+          <img src={DEMO_CLIPS[0].thumbs![5]} alt="" style={{ width: '100%', margin: 'auto 0' }} />
+          <Segmented bare label="Para" value={preset} options={[{ value: 'web', label: 'Web' }, { value: 'max', label: 'Archivo' }]} onChange={setPreset} />
+        </Dialog>
+      </>
+    )
+  },
+}

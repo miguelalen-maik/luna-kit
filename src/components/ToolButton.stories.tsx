@@ -14,5 +14,6 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 export const ConBorde: Story = { name: 'Con borde', args: { icon: CopySimple, text: 'Aplicar a todos los clips', shortcut: undefined, border: true } }
+export const Tactil: Story = { name: 'Táctil', args: { size: 'lg', shortcut: undefined } }
 export const Activo: Story = { args: { icon: LinkSimple, text: 'Proporción fija', shortcut: undefined, size: 'sm', active: true } }
 export const Desactivado: Story = { args: { disabled: true } }

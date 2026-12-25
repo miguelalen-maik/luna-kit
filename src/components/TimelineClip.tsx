@@ -25,6 +25,8 @@ export type TimelineClipProps = {
   selected?: boolean
   /** lo que se está haciendo con él; al recortar, la etiqueta enseña la duración */
   dragging?: 'move' | 'trim' | null
+  /** para el dedo: tiradores de 20 px con zona táctil de 44, solo en el seleccionado; al moverlo se levanta */
+  touch?: boolean
   /** tramo que se ve, en px desde el borde izquierdo del clip: fuera de él no se pintan miniaturas */
   visible?: { from: number; to: number }
   onSelect?: () => void
@@ -54,10 +56,10 @@ function Film({ clip, width, pxPerSecond, visible }: { clip: TimelineClipData; w
 }
 
 /** Clip de la línea de tiempo (Figma: `timeline-clip`). Seleccionado, enseña los tiradores para recortar. */
-export function TimelineClip({ clip, pxPerSecond, selected, dragging, visible, onSelect, onGrab, onTrimGrab, style }: TimelineClipProps) {
+export function TimelineClip({ clip, pxPerSecond, selected, dragging, touch, visible, onSelect, onGrab, onTrimGrab, style }: TimelineClipProps) {
   const length = clip.out - clip.in
   const width = length * pxPerSecond
-  const cls = ['lk-clip', selected && 'is-selected', dragging && 'is-dragging'].filter(Boolean).join(' ')
+  const cls = ['lk-clip', selected && 'is-selected', dragging && 'is-dragging', dragging === 'move' && 'is-moving', touch && 'lk-clip--touch'].filter(Boolean).join(' ')
   return (
     <div className={cls} style={{ ...style, width: Math.max(2, width - 2) }} onPointerDown={onGrab}>
       <button

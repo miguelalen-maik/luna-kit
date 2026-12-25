@@ -12,3 +12,4 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 export const Pequeno: Story = { name: 'Pequeño', args: { size: 'sm' } }
+export const Tactil: Story = { name: 'Táctil', args: { size: 'lg' } }

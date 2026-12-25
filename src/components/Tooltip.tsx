@@ -35,6 +35,14 @@ export function Tooltip({ text, children, label, shortcut, className, onClick, d
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState({ top: 0, left: 0, arrow: 'top' as 'top' | 'bottom', ax: 0 })
 
+  // abierto con el dedo no hay ratón que salga: se cierra al tocar en cualquier parte
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    window.addEventListener('pointerdown', close)
+    return () => window.removeEventListener('pointerdown', close)
+  }, [open])
+
   useLayoutEffect(() => {
     if (!open || !ref.current || !tip.current) return
     const r = ref.current.getBoundingClientRect()
@@ -63,13 +71,15 @@ export function Tooltip({ text, children, label, shortcut, className, onClick, d
         aria-keyshortcuts={shortcut}
         aria-disabled={disabled || undefined}
         aria-pressed={pressed}
-        onClick={disabled ? undefined : onClick}
+        // sin acción propia (la «i» de ayuda), pulsar enseña el texto: con el dedo no hay otra forma
+        onClick={disabled ? undefined : (onClick ?? (() => setOpen(true)))}
         aria-describedby={open ? id : undefined}
-        onMouseEnter={() => {
+        onPointerEnter={e => {
+          if (e.pointerType === 'touch') return // si no, saldría después de cada toque
           window.clearTimeout(timer.current)
           timer.current = window.setTimeout(() => setOpen(true), DELAY)
         }}
-        onMouseLeave={() => {
+        onPointerLeave={() => {
           window.clearTimeout(timer.current)
           setOpen(false)
         }}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { ArrowClockwise, ArrowCounterClockwise, CornersOut, Scissors, SpeakerSlash, Trash } from '@phosphor-icons/react'
+import { ArrowClockwise, ArrowCounterClockwise, CornersOut, Scissors, SpeakerHigh, SpeakerSlash, Trash } from '@phosphor-icons/react'
+import { ActionBar, ActionBarItem } from './ActionBar'
 import { Button } from './Button'
 import { Icon } from './Icon'
 import { Slider } from './Slider'
@@ -151,6 +152,54 @@ export const Completa: Story = {
             </>
           }
         />
+      </div>
+    )
+  },
+}
+
+/** Como en Luna Clip Lab en el móvil. Desliza para avanzar, toca para elegir, mantén pulsado un clip para moverlo y pellizca para acercar. */
+export const Movil: Story = {
+  name: 'Móvil',
+  render: function Render() {
+    const [clips, setClips] = useState(DEMO_CLIPS)
+    const [selected, setSelected] = useState<string | null>('a')
+    const [time, setTime] = useState(4.1)
+    const [zoom, setZoom] = useState(40)
+    const total = clips.reduce((t, c) => t + c.out - c.in, 0)
+    const clip = clips.find(c => c.id === selected)
+    const cuts = useRef(0)
+    const cut = () => {
+      let start = 0
+      for (const c of clips) {
+        const at = c.in + time - start
+        if (at > c.in + 0.1 && at < c.out - 0.1) {
+          const id = `${c.id}-${++cuts.current}`
+          setClips(clips.flatMap(o => (o === c ? [{ ...c, out: at }, { ...c, id, in: at }] : [o])))
+          return setSelected(id)
+        }
+        start += c.out - c.in
+      }
+    }
+    return (
+      <div style={{ maxWidth: 360, margin: '0 auto' }}>
+        <Transport touch playing={false} time={time} duration={total} onToggle={() => {}} />
+        <Timeline
+          touch
+          clips={clips}
+          time={time}
+          selected={selected}
+          pxPerSecond={zoom}
+          onSelect={setSelected}
+          onSeek={setTime}
+          onMove={(id, to) => setClips(reorder(clips, id, to))}
+          onTrim={(id, from, to) => setClips(clips.map(c => (c.id === id ? { ...c, in: from, out: to } : c)))}
+          onZoom={f => setZoom(z => Math.max(16, Math.min(240, z * f)))}
+        />
+        <ActionBar label="Acciones del clip">
+          <ActionBarItem icon={Scissors} text="Cortar" onClick={cut} disabled={!clips.length} />
+          <ActionBarItem icon={clip?.muted ? SpeakerSlash : SpeakerHigh} text="Sonido" disabled={!clip} onClick={() => setClips(clips.map(c => (c === clip ? { ...c, muted: !c.muted } : c)))} />
+          <ActionBarItem icon={Trash} text="Borrar" disabled={!clip} onClick={() => setClips(clips.filter(c => c !== clip))} />
+        </ActionBar>
       </div>
     )
   },

@@ -9,9 +9,11 @@ export type TransportProps = {
   /** duración total, en segundos */
   duration: number
   onToggle: () => void
-  /** volver al principio */
-  onStart: () => void
+  /** volver al principio; con `touch` no hay botón */
+  onStart?: () => void
   disabled?: boolean
+  /** para móvil: solo reproducir, a 44 px */
+  touch?: boolean
 }
 
 function Clock({ time, duration }: Pick<TransportProps, 'time' | 'duration'>) {
@@ -23,11 +25,11 @@ function Clock({ time, duration }: Pick<TransportProps, 'time' | 'duration'>) {
 }
 
 /** Controles de reproducción (Figma: `transport`). El atajo Espacio solo se anuncia: lo pone la app. */
-export function Transport({ playing, time, duration, onToggle, onStart, disabled }: TransportProps) {
+export function Transport({ playing, time, duration, onToggle, onStart, disabled, touch }: TransportProps) {
   return (
-    <div className="lk-transport" role="group" aria-label="Reproducción">
-      <ToolButton icon={SkipBack} text="Ir al principio" onClick={onStart} disabled={disabled} />
-      <ToolButton icon={playing ? Pause : Play} text={playing ? 'Pausar' : 'Reproducir'} shortcut="Espacio" onClick={onToggle} disabled={disabled} />
+    <div className={`lk-transport${touch ? ' lk-transport--touch' : ''}`} role="group" aria-label="Reproducción">
+      {onStart && !touch && <ToolButton icon={SkipBack} text="Ir al principio" onClick={onStart} disabled={disabled} />}
+      <ToolButton icon={playing ? Pause : Play} text={playing ? 'Pausar' : 'Reproducir'} shortcut={touch ? undefined : 'Espacio'} size={touch ? 'lg' : 'md'} onClick={onToggle} disabled={disabled} />
       <Clock time={time} duration={duration} />
     </div>
   )
