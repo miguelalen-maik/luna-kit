@@ -32,6 +32,12 @@
 .lk-btn--primary:active:not(:disabled) { background: var(--color-accent-pink); box-shadow: inset 0 1.5px 2px rgb(0 0 0 / 0.28), var(--lk-btn-ring); }
 .lk-btn--primary:disabled { box-shadow: none; }
 
+/* con el dedo, sm y md se ven igual pero responden en 44 px de alto. :where para no pisar la posición que ponga la app */
+@media (pointer: coarse) {
+  :where(.lk-btn--sm, .lk-btn--md) { position: relative; }
+  :is(.lk-btn--sm, .lk-btn--md)::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 44px; transform: translateY(-50%); }
+}
+
 /* ---------- icon button ---------- */
 .lk-icon-btn {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
@@ -39,7 +45,7 @@
   background: transparent; border: 1px solid var(--color-border-subtle); color: var(--color-text-secondary); cursor: pointer;
 }
 .lk-icon-btn--sm { width: 24px; height: 24px; }
-.lk-icon-btn--lg { width: 44px; height: 44px; }
+.lk-icon-btn--lg { width: 44px; height: 44px; -webkit-tap-highlight-color: transparent; }
 .lk-icon-btn--ghost { border-color: transparent; }
 .lk-icon-btn--border { border-color: var(--color-border-default); }
 .lk-icon-btn.is-active { color: var(--color-text-primary); }
@@ -66,6 +72,9 @@
 .lk-checkbox-label { font-family: var(--font-sans); font-size: var(--font-size-sm); line-height: 20px; color: var(--color-text-secondary); }
 .lk-checkbox.is-disabled { opacity: 0.4; cursor: not-allowed; }
 .lk-checkbox.is-disabled:hover .lk-checkbox-box { box-shadow: inset 0 0 0 1px var(--color-border-default); }
+/* lg: para el dedo. position: el input oculto no sale de la fila y no mueve el scroll al enfocarlo */
+.lk-checkbox--lg { position: relative; align-items: center; min-height: 44px; }
+.lk-checkbox--lg .lk-checkbox-box { margin-top: 0; }
 
 /* ---------- switch (Figma 12:100) ---------- */
 .lk-switch {
@@ -79,6 +88,14 @@
 .lk-switch.is-mixed span { transform: translateX(7px); background: var(--gray-50); }
 .lk-switch:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .lk-switch:disabled { opacity: 0.4; cursor: not-allowed; }
+/* lg: el botón es la zona de 44 × 44; la pista, la misma de 32 × 18, pegada a la derecha */
+.lk-switch.lk-switch--lg { width: 44px; height: 44px; border-radius: var(--radius-lg); background: none; }
+.lk-switch--lg::before { content: ''; position: absolute; top: 13px; right: 0; width: 32px; height: 18px; border-radius: 9px; background: var(--color-bg-element); }
+.lk-switch--lg.is-on::before { background: var(--color-accent-blue); }
+.lk-switch--lg.is-mixed::before { background: color-mix(in srgb, var(--color-accent-blue) 45%, var(--color-border-default)); }
+.lk-switch--lg span { top: 15px; left: 14px; }
+.lk-switch--lg:focus-visible { outline: none; }
+.lk-switch--lg:focus-visible::before { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 
 /* ---------- row ---------- */
 .lk-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: var(--space-2); font-family: var(--font-sans); }
@@ -87,6 +104,7 @@
 .lk-row-control--end { display: flex; justify-content: flex-end; }
 .lk-row--sm { grid-template-columns: 60px minmax(0, 1fr); min-height: 20px; }
 .lk-row--sm .lk-row-label { font-size: var(--font-size-xs); }
+.lk-row--lg { grid-template-columns: 84px minmax(0, 1fr); min-height: 44px; }
 
 /* ---------- slider (Figma 12:114) ---------- */
 .lk-slider { display: grid; grid-template-columns: 58px 1fr; gap: var(--space-3); align-items: center; font-family: var(--font-sans); }
@@ -115,6 +133,13 @@
 .lk-slider input[type='range']:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-text-primary) 26%, transparent); }
 .lk-slider input[type='range']:hover::-moz-range-thumb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-text-primary) 18%, transparent); }
 .lk-slider input[type='range']:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 4px; border-radius: 2px; }
+/* lg: el puntero lo lleva la zona de 44 px; la pista nativa queda para teclado y lector de pantalla */
+.lk-slider--lg { min-height: 44px; }
+.lk-slider-touch { display: flex; align-items: center; min-width: 0; height: 44px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.lk-slider-touch:active { cursor: grabbing; }
+.lk-slider-touch input[type='range'] { pointer-events: none; }
+.lk-slider-touch:active input[type='range']::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-text-primary) 26%, transparent); }
+.lk-slider-touch:active input[type='range']::-moz-range-thumb { box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-text-primary) 26%, transparent); }
 
 /* ---------- segmented (Figma 12:105) ---------- */
 .lk-segmented { display: flex; box-sizing: border-box; width: 100%; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 3px; gap: 3px; font-family: var(--font-sans); }
@@ -129,6 +154,7 @@
 .lk-segmented:not(.lk-segmented--icons):has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
 .lk-segmented--icons button { display: inline-flex; align-items: center; justify-content: center; padding-top: 5px; padding-bottom: 5px; }
 .lk-segmented--sm button { font-size: var(--font-size-xs); }
+.lk-segmented--lg button { height: 36px; }
 .lk-segmented--compact { width: auto; padding: 2px; gap: 2px; }
 .lk-segmented--compact button { flex: none; width: 26px; height: 22px; padding: 0; }
 .lk-segmented--compact svg { width: 15px; height: 15px; }
@@ -238,6 +264,12 @@
 }
 .lk-color-field input:focus { outline: none; border-color: var(--color-focus-ring); box-shadow: 0 0 0 1px var(--color-focus-ring); }
 .lk-color-field input[aria-invalid='true'] { border-color: var(--color-accent-pink); box-shadow: 0 0 0 1px var(--color-accent-pink); }
+/* sheet: dentro de BottomSheet, a todo el ancho; la barra de tono responde en 44 px */
+.lk-color--sheet { width: 100%; }
+.lk-color--sheet .lk-color-area { height: 160px; }
+.lk-color--sheet .lk-color-hue::after { content: ''; position: absolute; inset: calc(-1 * var(--space-4)) 0; }
+/* con menos de 16 px, Safari en iPhone hace zoom al tocar el campo */
+@media (pointer: coarse) { .lk-color--sheet .lk-color-field input { font-size: var(--font-size-base); } }
 
 /* ---------- color field: muestra + etiqueta que abre el selector ---------- */
 .lk-color-field-wrap { position: relative; display: inline-flex; }
@@ -252,6 +284,8 @@
 .lk-swatch-btn:hover .lk-swatch { border-color: var(--color-text-muted); }
 .lk-swatch-btn:focus-visible { outline: none; }
 .lk-swatch-btn:focus-visible .lk-swatch { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+.lk-swatch-btn--lg { height: 44px; -webkit-tap-highlight-color: transparent; }
+.lk-swatch-btn.is-selected .lk-swatch { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
 .lk-color-pop {
   position: absolute; z-index: 50; padding: var(--space-4); box-sizing: border-box;
   background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl);
@@ -388,6 +422,7 @@
 @media (hover: hover) { .lk-action:hover:not(:disabled) { background: var(--color-bg-element); } }
 .lk-action:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
 .lk-action:disabled { opacity: 0.35; cursor: default; }
+.lk-action.is-selected { color: var(--color-accent-pink-text); }
 
 /* ---------- bottom sheet (panel que sube en móvil) ---------- */
 .lk-sheet {
@@ -401,6 +436,19 @@
 .lk-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--space-3); padding: 0 var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)); }
 .lk-sheet-body > * { flex: none; }
 @media (prefers-reduced-motion: reduce) { .lk-sheet { animation: none; } }
+
+/* ---------- menu row (fila de menú en móvil) ---------- */
+.lk-menu-row {
+  display: flex; align-items: center; gap: var(--space-3); box-sizing: border-box; width: 100%; min-height: 44px; padding: 0;
+  border: 0; border-bottom: 1px solid var(--color-border-subtle); background: none; color: var(--color-text-primary); cursor: pointer;
+  font-family: var(--font-sans); font-size: var(--font-size-sm); line-height: 20px; text-align: left; -webkit-tap-highlight-color: transparent;
+}
+.lk-menu-row-text { flex: 1; min-width: 0; }
+.lk-menu-row-value { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); }
+.lk-menu-row:active:not(:disabled) { background: var(--color-bg-element); }
+@media (hover: hover) { .lk-menu-row:hover:not(:disabled) { background: var(--color-bg-element); } }
+.lk-menu-row:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+.lk-menu-row:disabled { opacity: 0.35; cursor: default; }
 
 /* ---------- resume pill (retomar en la portada) ---------- */
 .lk-resume {

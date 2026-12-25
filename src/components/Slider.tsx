@@ -1,3 +1,4 @@
+import { useRef, type PointerEvent } from 'react'
 import { Row } from './Row'
 
 export type SliderProps = {
@@ -15,30 +16,85 @@ export type SliderProps = {
   showValue?: boolean
   /** el control vale para varias cosas con valores distintos: la caja dice "Varios" hasta que se mueve */
   mixed?: boolean
+  /** lg: se ve igual y responde en 44 px de alto, para el dedo. Deslizar en vertical mueve la página, no el valor */
+  size?: 'md' | 'lg'
+}
+
+const THUMB = 14
+
+/**
+ * Puntero de la talla lg. La pista nativa salta en cuanto se toca, así que un scroll que empieza encima
+ * cambiaría el valor. Aquí el dedo solo mueve el tirador si va en horizontal, o si es un toque; si va en
+ * vertical, el navegador se queda el gesto (`touch-action: pan-y`) y lo cancela.
+ */
+function useTrack({ value, min, max, step, onChange, mixed }: { value: number; min: number; max: number; step: number; onChange: (value: number) => void; mixed?: boolean }) {
+  const start = useRef<{ x: number; y: number; id: number; moving: boolean } | null>(null)
+  const set = (e: PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    const at = Math.min(1, Math.max(0, (e.clientX - r.left - THUMB / 2) / (r.width - THUMB)))
+    const steps = Math.min(Math.round((at * (max - min)) / step), Math.floor((max - min) / step + 1e-9))
+    // sin restos de coma flotante: 0,1 × 3 es 0,3
+    const next = Number((min + steps * step).toFixed(10))
+    if (next !== value || mixed) onChange(next)
+  }
+  return {
+    onPointerDown: (e: PointerEvent<HTMLElement>) => {
+      if (!e.isPrimary || e.button !== 0) return
+      const mouse = e.pointerType === 'mouse'
+      start.current = { x: e.clientX, y: e.clientY, id: e.pointerId, moving: mouse }
+      if (!mouse) return
+      e.preventDefault()
+      e.currentTarget.setPointerCapture(e.pointerId)
+      e.currentTarget.querySelector('input')?.focus({ preventScroll: true })
+      set(e)
+    },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      const s = start.current
+      if (!s || s.id !== e.pointerId) return
+      if (!s.moving) {
+        const dx = Math.abs(e.clientX - s.x)
+        if (dx < 6 || dx <= Math.abs(e.clientY - s.y)) return
+        s.moving = true
+        e.currentTarget.setPointerCapture(e.pointerId)
+      }
+      set(e)
+    },
+    onPointerUp: (e: PointerEvent<HTMLElement>) => {
+      const s = start.current
+      start.current = null
+      if (s?.id === e.pointerId && !s.moving && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 6) set(e)
+    },
+    onPointerCancel: () => { start.current = null },
+  }
 }
 
 /** Slider (Figma: componente `slider`, node 12:114). Caja con el valor + pista con relleno. */
-export function Slider({ label, value, min, max, step = 1, unit = '', onChange, bare, showValue = true, mixed }: SliderProps) {
+export function Slider({ label, value, min, max, step = 1, unit = '', onChange, bare, showValue = true, mixed, size = 'md' }: SliderProps) {
+  const track = useTrack({ value, min, max, step, onChange, mixed })
+  const lg = size === 'lg'
   const pct = ((value - min) / (max - min)) * 100
+  const input = (
+    <input
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={value}
+      aria-label={label}
+      aria-valuetext={mixed ? 'Varios' : undefined}
+      style={{ ['--pct' as string]: `${pct}%` }}
+      onChange={e => onChange(Number(e.target.value))}
+    />
+  )
   const control = (
-    <div className={`lk-slider${showValue ? '' : ' lk-slider--track'}${mixed ? ' is-mixed' : ''}`}>
+    <div className={`lk-slider${showValue ? '' : ' lk-slider--track'}${mixed ? ' is-mixed' : ''}${lg ? ' lk-slider--lg' : ''}`}>
       {showValue && (
         <span className="lk-slider-value">
           {mixed ? 'Varios' : `${value}${unit}`}
         </span>
       )}
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        aria-label={label}
-        aria-valuetext={mixed ? 'Varios' : undefined}
-        style={{ ['--pct' as string]: `${pct}%` }}
-        onChange={e => onChange(Number(e.target.value))}
-      />
+      {lg ? <div className="lk-slider-touch" {...track}>{input}</div> : input}
     </div>
   )
-  return bare ? control : <Row label={label}>{control}</Row>
+  return bare ? control : <Row label={label} size={size}>{control}</Row>
 }

@@ -19,3 +19,5 @@ export const Apagado: Story = {}
 export const Encendido: Story = { args: { on: true } }
 /** Encendido solo en parte de lo que se edita a la vez. Al pulsarlo se enciende en todo. */
 export const Mixto: Story = { args: { mixed: true } }
+/** Para móvil: se ve igual, pegado a la derecha, y responde en 44 × 44 px. */
+export const Grande: Story = { args: { on: true, size: 'lg' } }

@@ -1,11 +1,11 @@
 import type { CSSProperties } from 'react'
 import {
-  ArrowCounterClockwise, ArrowElbowDownRight, ArrowUpRight, ArrowsCounterClockwise, BezierCurve, CaretDown, CaretRight, Check, ClockCounterClockwise, CornersOut, DiceFive, DotsSixVertical, DownloadSimple, Info, LockSimple, Minus, Moon, PenNib, Plus, Question, Sparkle, Sun, Trash, UploadSimple, X, Star, Heart,
+  ArrowCounterClockwise, ArrowElbowDownRight, ArrowUpRight, ArrowsCounterClockwise, BezierCurve, CaretDown, CaretRight, Check, ClockCounterClockwise, CornersOut, DiceFive, DotsNine, DotsSixVertical, DotsThree, DownloadSimple, Info, LockSimple, Minus, Moon, Note, Palette, PenNib, Plus, Printer, Question, Sparkle, Stack, Sun, Trash, UploadSimple, X, Star, Heart,
 } from '@phosphor-icons/react'
 import type { Icon as PhosphorIcon, IconWeight } from '@phosphor-icons/react'
 
-// Muestra de los iconos que usa hoy LunaType Lab. El set completo (1512) está en Figma, página Iconos.
-const used: [string, PhosphorIcon][] = Object.entries({ ArrowCounterClockwise, ArrowElbowDownRight, ArrowUpRight, ArrowsCounterClockwise, BezierCurve, CaretDown, CaretRight, Check, ClockCounterClockwise, CornersOut, DiceFive, DotsSixVertical, DownloadSimple, Info, LockSimple, Minus, Moon, PenNib, Plus, Question, Sparkle, Sun, Trash, UploadSimple, X })
+// Muestra de los iconos que usan hoy las apps. El set completo (1512) está en Figma, página Iconos.
+const used: [string, PhosphorIcon][] = Object.entries({ ArrowCounterClockwise, ArrowElbowDownRight, ArrowUpRight, ArrowsCounterClockwise, BezierCurve, CaretDown, CaretRight, Check, ClockCounterClockwise, CornersOut, DiceFive, DotsNine, DotsSixVertical, DotsThree, DownloadSimple, Info, LockSimple, Minus, Moon, Note, Palette, PenNib, Plus, Printer, Question, Sparkle, Stack, Sun, Trash, UploadSimple, X })
 
 const cell: CSSProperties = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, padding: 12, border: '1px solid #303636', borderRadius: 6, background: '#181b1b', color: '#fafafa' }
 const label: CSSProperties = { fontSize: 11, color: '#899494', fontFamily: 'ui-monospace, Menlo, monospace', textAlign: 'center', wordBreak: 'break-word' }
