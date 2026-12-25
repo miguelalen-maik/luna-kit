@@ -1,4 +1,4 @@
-/* Generado por scripts/build-tokens.mjs desde tokens/tokens.json (v0.3.0). No editar a mano. */
+/* Generado por scripts/build-tokens.mjs desde tokens/tokens.json (v0.3.1). No editar a mano. */
 
 :root {
   --gray-50: #fafafa;
@@ -8,6 +8,7 @@
   --gray-400: #a0a9a9;
   --gray-500: #899494;
   --gray-600: #6b7373;
+  --gray-650: #636b6b;
   --gray-700: #525b5b;
   --gray-800: #303636;
   --gray-850: #262b2b;
@@ -63,7 +64,7 @@
   --color-border-subtle: var(--gray-900);
   --color-text-primary: var(--gray-50);
   --color-text-secondary: var(--gray-300);
-  --color-text-muted: var(--gray-500);
+  --color-text-muted: var(--gray-400);
   --color-text-inverse: var(--gray-900);
   --color-icon-default: var(--gray-300);
   --color-accent-blue: var(--blue-500);
@@ -89,7 +90,7 @@
   --color-border-subtle: var(--gray-200);
   --color-text-primary: var(--gray-900);
   --color-text-secondary: var(--gray-700);
-  --color-text-muted: var(--gray-500);
+  --color-text-muted: var(--gray-650);
   --color-text-inverse: var(--gray-50);
   --color-icon-default: var(--gray-700);
   --color-accent-blue: var(--blue-500);
