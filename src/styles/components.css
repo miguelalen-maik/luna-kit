@@ -57,7 +57,8 @@
 .lk-icon-btn--danger { color: #ff383c; }
 
 /* ---------- checkbox (Figma 11:51) ---------- */
-.lk-checkbox { display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
+.lk-checkbox { position: relative; display: flex; align-items: flex-start; gap: var(--space-2); cursor: pointer; }
+/* el input oculto se coloca dentro de la casilla: si no, en un panel con scroll se escapa y hace crecer la página */
 .lk-checkbox input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .lk-checkbox-box {
   flex: none; width: 18px; height: 18px; margin-top: var(--space-0-5); border-radius: var(--radius-md);
