@@ -11,10 +11,14 @@ export type NumberFieldProps = {
   step?: number
   /** md 28 px · lg 44 px, para el dedo */
   size?: 'md' | 'lg'
+  /** letra delante, para campos en grupo: X, Y, Z */
+  prefix?: string
+  /** detrás del número: °, mm… */
+  unit?: string
 }
 
-/** Campo de número entero positivo (Figma: `number-field`). Se aplica con Intro o al salir; las flechas suben y bajan. */
-export function NumberField({ label, value, onChange, min = 0, max = Infinity, step = 1, size = 'md' }: NumberFieldProps) {
+/** Campo de número entero (Figma: `NumberField`); admite negativos si `min` lo es. Se aplica con Intro o al salir; las flechas suben y bajan. */
+export function NumberField({ label, value, onChange, min = 0, max = Infinity, step = 1, size = 'md', prefix, unit }: NumberFieldProps) {
   const [draft, setDraft] = useState<string | null>(null)
   const typed = parseInt(draft ?? '', 10)
   const apply = (n: number) => {
@@ -24,14 +28,14 @@ export function NumberField({ label, value, onChange, min = 0, max = Infinity, s
   }
   // vacío no vale: se queda el último valor
   const commit = () => (Number.isNaN(typed) ? setDraft(null) : apply(typed))
-  return (
+  const input = (
     <input
       className={size === 'lg' ? 'lk-number lk-number--lg' : 'lk-number'}
       aria-label={label}
       title={label}
-      inputMode="numeric"
+      inputMode={min < 0 ? 'text' : 'numeric'} // el teclado de números del iPhone no trae el menos
       value={draft ?? value}
-      onChange={e => setDraft(e.target.value.replace(/\D/g, ''))}
+      onChange={e => setDraft(e.target.value.replace(min < 0 ? /(?!^-)\D/g : /\D/g, ''))}
       onFocus={e => e.target.select()}
       onBlur={commit}
       onKeyDown={e => {
@@ -45,5 +49,13 @@ export function NumberField({ label, value, onChange, min = 0, max = Infinity, s
         }
       }}
     />
+  )
+  if (!prefix && !unit) return input
+  return (
+    <span className={size === 'lg' ? 'lk-number-box lk-number-box--lg' : 'lk-number-box'}>
+      {input}
+      {prefix && <span className="lk-number-prefix" aria-hidden="true">{prefix}</span>}
+      {unit && <span className="lk-number-unit" aria-hidden="true">{unit}</span>}
+    </span>
   )
 }

@@ -364,6 +364,13 @@
 .lk-number:focus { outline: none; border-color: var(--color-focus-ring); }
 /* 16 px de letra: con menos, el iPhone hace zoom al tocar el campo */
 .lk-number--lg { width: 96px; height: 44px; font-size: var(--font-size-base); }
+.lk-number-box { position: relative; display: inline-block; width: 82px; }
+.lk-number-box--lg { width: 96px; }
+.lk-number-box .lk-number { width: 100%; padding-inline: var(--space-6); }
+.lk-number-prefix, .lk-number-unit { position: absolute; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); font-family: var(--font-sans); font-size: var(--font-size-xs); pointer-events: none; }
+.lk-number-prefix { left: var(--space-2); }
+.lk-number-unit { right: var(--space-2); }
+.lk-number-box--lg > span { font-size: var(--font-size-base); }
 .lk-size { display: flex; align-items: center; gap: var(--space-0-5); width: 100%; }
 .lk-size .lk-number { flex: 1; min-width: 0; width: 0; }
 
@@ -470,3 +477,15 @@
 .lk-resume-detail { flex-shrink: 1000; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .lk-resume .lk-icon, .lk-resume-detail { color: var(--color-text-secondary); }
 .lk-resume .lk-icon-btn { border-radius: var(--radius-full); }
+
+/* ---------- popover ---------- */
+.lk-popover { position: relative; display: inline-block; }
+.lk-popover-panel {
+  position: absolute; z-index: 50; top: calc(100% + var(--space-2)); box-sizing: border-box; max-width: calc(100vw - 2 * var(--space-3));
+  display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3);
+  border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); background: var(--color-bg-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28); color: var(--color-text-primary); font-family: var(--font-sans);
+}
+.lk-popover--start .lk-popover-panel { left: 0; }
+.lk-popover--center .lk-popover-panel { left: 50%; transform: translateX(-50%); }
+.lk-popover--end .lk-popover-panel { right: 0; }
