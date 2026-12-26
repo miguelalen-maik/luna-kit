@@ -33,4 +33,5 @@ export { ActionBar, ActionBarItem, type ActionBarProps, type ActionBarItemProps 
 export { BottomSheet, type BottomSheetProps } from './components/BottomSheet'
 export { MenuRow, type MenuRowProps } from './components/MenuRow'
 export { ResumePill, type ResumePillProps } from './components/ResumePill'
+export { Thumb, type ThumbProps } from './components/Thumb'
 export { Popover, type PopoverProps } from './components/Popover'
