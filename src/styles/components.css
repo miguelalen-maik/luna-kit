@@ -162,7 +162,8 @@
 /* ---------- collapse ---------- */
 .lk-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .lk-collapse.is-open { grid-template-rows: 1fr; }
-.lk-collapse-inner { min-height: 0; overflow: hidden; }
+/* solo recorta en vertical, para plegarse: a los lados deja ver el halo del slider en los extremos */
+.lk-collapse-inner { min-height: 0; overflow-y: clip; }
 .lk-collapse-inner > * { opacity: 0; transition: opacity 180ms ease-out; }
 .lk-collapse.is-open .lk-collapse-inner > * { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .lk-collapse, .lk-collapse-inner > * { transition: none; } }
@@ -361,6 +362,8 @@
   color: var(--color-text-primary); background: var(--color-bg-inset); border: 1px solid var(--color-border-default); border-radius: var(--radius-md);
 }
 .lk-number:focus { outline: none; border-color: var(--color-focus-ring); }
+/* 16 px de letra: con menos, el iPhone hace zoom al tocar el campo */
+.lk-number--lg { width: 96px; height: 44px; font-size: var(--font-size-base); }
 .lk-size { display: flex; align-items: center; gap: var(--space-0-5); width: 100%; }
 .lk-size .lk-number { flex: 1; min-width: 0; width: 0; }
 
@@ -382,8 +385,8 @@
 .lk-dialog::backdrop { background: var(--color-overlay-scrim); }
 .lk-dialog-in { display: flex; flex-direction: column; gap: var(--space-4); max-height: inherit; box-sizing: border-box; padding: var(--space-6); }
 .lk-dialog h2 { flex: none; margin: 0; font-size: var(--font-size-lg); font-weight: var(--font-weight-medium); }
-/* el cuerpo hace scroll y el pie se ve siempre; los 3 px dejan sitio al anillo de foco */
-.lk-dialog-body { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; overflow-y: auto; margin: -3px; padding: 3px; }
+/* el cuerpo hace scroll y el pie se ve siempre; el margen deja sitio al anillo de foco y al halo del slider */
+.lk-dialog-body { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; overflow-y: auto; margin: calc(-1 * var(--space-2)); padding: var(--space-2); }
 .lk-dialog-body > * { flex: none; }
 .lk-dialog-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2) var(--space-4); }
 .lk-dialog-status { flex: 1; min-width: 160px; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
