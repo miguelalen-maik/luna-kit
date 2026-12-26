@@ -17,10 +17,13 @@ export type SizeFieldProps = {
   /** añade el botón de volver al tamaño original */
   onReset?: () => void
   resetText?: string
+  /** lg: campos y botones de 44 px, para el dedo */
+  size?: 'md' | 'lg'
 }
 
 /** Ancho × alto en píxeles con candado de proporción (Figma: `size-field`). */
-export function SizeField({ value, onChange, ratio, min = 1, max = Infinity, step = 1, onReset, resetText = 'Volver al tamaño original' }: SizeFieldProps) {
+export function SizeField({ value, onChange, ratio, min = 1, max = Infinity, step = 1, onReset, resetText = 'Volver al tamaño original', size = 'md' }: SizeFieldProps) {
+  const button = size === 'lg' ? 'lg' : 'sm'
   const [locked, setLocked] = useState(true)
   // la que se elige con el candado abierto
   const [custom, setCustom] = useState<number | null>(null)
@@ -34,21 +37,21 @@ export function SizeField({ value, onChange, ratio, min = 1, max = Infinity, ste
   }
   return (
     <div className="lk-size">
-      <NumberField label="Ancho en píxeles" value={value.width} min={min} max={max} step={step} onChange={n => resize('width', n)} />
+      <NumberField label="Ancho en píxeles" value={value.width} min={min} max={max} step={step} size={size} onChange={n => resize('width', n)} />
       <ToolButton
         icon={locked ? LinkSimple : LinkSimpleBreak}
         label="Mantener la proporción"
         text={locked ? 'Proporción fija. Pulsa para cambiar ancho y alto por separado' : 'Ancho y alto por separado. Pulsa para fijar la proporción'}
-        size="sm"
+        size={button}
         active={locked}
         onClick={() => setLocked(!locked)}
       />
-      <NumberField label="Alto en píxeles" value={value.height} min={min} max={max} step={step} onChange={n => resize('height', n)} />
+      <NumberField label="Alto en píxeles" value={value.height} min={min} max={max} step={step} size={size} onChange={n => resize('height', n)} />
       {onReset && (
         <ToolButton
           icon={ArrowCounterClockwise}
           text={resetText}
-          size="sm"
+          size={button}
           onClick={() => {
             setCustom(null)
             onReset()

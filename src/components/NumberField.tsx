@@ -9,10 +9,12 @@ export type NumberFieldProps = {
   max?: number
   /** el valor se redondea a múltiplos de `step` */
   step?: number
+  /** md 28 px · lg 44 px, para el dedo */
+  size?: 'md' | 'lg'
 }
 
 /** Campo de número entero positivo (Figma: `number-field`). Se aplica con Intro o al salir; las flechas suben y bajan. */
-export function NumberField({ label, value, onChange, min = 0, max = Infinity, step = 1 }: NumberFieldProps) {
+export function NumberField({ label, value, onChange, min = 0, max = Infinity, step = 1, size = 'md' }: NumberFieldProps) {
   const [draft, setDraft] = useState<string | null>(null)
   const typed = parseInt(draft ?? '', 10)
   const apply = (n: number) => {
@@ -24,7 +26,7 @@ export function NumberField({ label, value, onChange, min = 0, max = Infinity, s
   const commit = () => (Number.isNaN(typed) ? setDraft(null) : apply(typed))
   return (
     <input
-      className="lk-number"
+      className={size === 'lg' ? 'lk-number lk-number--lg' : 'lk-number'}
       aria-label={label}
       title={label}
       inputMode="numeric"
