@@ -22,6 +22,15 @@ export type SliderProps = {
 
 const THUMB = 14
 
+/** Ancho de la caja: 48 px (58 en lg), y más solo si el valor más largo no cabe. Se calcula con los topes para que la pista no baile al mover */
+function boxWidth(min: number, max: number, step: number, unit: string, lg: boolean) {
+  const decimals = String(step).split('.')[1]?.length ?? 0
+  const digits = Math.max(...[min, max].map(n => n.toFixed(decimals).length))
+  // en `ch`, que es el ancho de un 0: las letras y el % ocupan más
+  const letters = unit.replace(/[\s°]/g, '').length, thin = unit.length - letters
+  return `max(${lg ? 58 : 48}px, calc(${(digits + letters * 1.45 + thin * 0.6).toFixed(2)}ch + ${lg ? 18 : 14}px))`
+}
+
 /**
  * Puntero de la talla lg. La pista nativa salta en cuanto se toca, así que un scroll que empieza encima
  * cambiaría el valor. Aquí el dedo solo mueve el tirador si va en horizontal, o si es un toque; si va en
@@ -87,7 +96,7 @@ export function Slider({ label, value, min, max, step = 1, unit = '', onChange, 
     />
   )
   const control = (
-    <div className={`lk-slider${showValue ? '' : ' lk-slider--track'}${mixed ? ' is-mixed' : ''}${lg ? ' lk-slider--lg' : ''}`}>
+    <div className={`lk-slider${showValue ? '' : ' lk-slider--track'}${mixed ? ' is-mixed' : ''}${lg ? ' lk-slider--lg' : ''}`} style={showValue ? { ['--lk-value' as string]: boxWidth(min, max, step, unit, lg), fontSize: `var(--font-size-${lg ? 'sm' : 'xs'})` } : undefined}>
       {showValue && (
         <span className="lk-slider-value">
           {mixed ? 'Varios' : `${value}${unit}`}

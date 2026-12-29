@@ -18,7 +18,7 @@ export type ColorFieldProps = {
 }
 
 /**
- * Campo de color (Figma: `color-field`): muestra de 28 px + etiqueta. Al pulsar abre el ColorPicker en un panel flotante.
+ * Campo de color (Figma: `color-field`): muestra de 22 px (28 en lg) + etiqueta. Al pulsar abre el ColorPicker en un panel flotante.
  * Se cierra con Esc, con un clic fuera o volviendo a pulsar la muestra; el foco vuelve a la muestra.
  */
 export function ColorField({ label, value, onChange, placement = 'bottom-start', size = 'md', onSelect, selected = false }: ColorFieldProps) {

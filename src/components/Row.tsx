@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 
 export type RowProps = {
   label: string
-  /** sm: texto de 12 px y etiqueta de 60 px, para paneles estrechos · lg: 44 px de alto y etiqueta de 84 px, para el dedo */
+  /** md: letra de 12 px y 24 px de alto · sm: etiqueta de 60 px, para paneles estrechos · lg: 44 px de alto y etiqueta de 84 px, para el dedo */
   size?: 'sm' | 'md' | 'lg'
   /** fill: el control ocupa todo el ancho · end: a la derecha, p. ej. un `Switch` */
   control?: 'fill' | 'end'

@@ -11,7 +11,7 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
   label: string
   /** md 28 px · sm 24 px · lg 44 px, para el dedo */
   size?: 'sm' | 'md' | 'lg'
-  /** sin borde en reposo */
+  /** sin fondo en reposo */
   ghost?: boolean
   /** acción destructiva (rojo) */
   danger?: boolean

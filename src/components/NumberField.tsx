@@ -9,7 +9,7 @@ export type NumberFieldProps = {
   max?: number
   /** el valor se redondea a múltiplos de `step` */
   step?: number
-  /** md 28 px · lg 44 px, para el dedo */
+  /** md 24 px · lg 44 px, para el dedo */
   size?: 'md' | 'lg'
   /** letra delante, para campos en grupo: X, Y, Z */
   prefix?: string

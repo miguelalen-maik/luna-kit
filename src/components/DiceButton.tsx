@@ -5,7 +5,7 @@ import { Tooltip } from './Tooltip'
 
 export type DiceButtonProps = {
   onClick: () => void
-  /** md: con borde, para el pie de un panel · sm: sin borde, para la cabecera de un `Group` · lg: 44 px, para `BottomSheet` */
+  /** md: con fondo, para el pie de un panel · sm: sin borde, para la cabecera de un `Group` · lg: 44 px, para `BottomSheet` */
   size?: 'sm' | 'md' | 'lg'
   text?: string
   /** nombre accesible, si conviene decir más que el tooltip */

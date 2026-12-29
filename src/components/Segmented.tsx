@@ -12,7 +12,7 @@ export type SegmentedProps<T extends string> = {
   icons?: boolean
   /** versión pequeña de iconos para cabeceras */
   compact?: boolean
-  /** sm: texto de 12 px, para paneles estrechos · lg: opciones de 36 px en un control de 44, para el dedo (no con `compact`) */
+  /** md: letra de 12 px y 24 px de alto · sm: con la etiqueta más estrecha · lg: opciones de 36 px en un control de 44, para el dedo (no con `compact`) */
   size?: 'sm' | 'md' | 'lg'
   /** sin la fila con etiqueta */
   bare?: boolean
