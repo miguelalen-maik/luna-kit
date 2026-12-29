@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from './Button'
 import { Toast, useToast, type ToastData } from './Toast'
 
-const box = (width: number, height = 120) => ({ position: 'relative', width, height, borderRadius: 'var(--radius-xl)', background: 'var(--color-bg-inset)' }) as const
+const box = (width: number, height = 120) => ({ position: 'relative', width, height, borderRadius: 'var(--radius-xl)', background: 'var(--color-bg-canvas)', boxShadow: 'inset 0 0 0 1px var(--color-border-default)' }) as const
 const noop = () => {}
 
 const meta = {

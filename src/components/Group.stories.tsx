@@ -11,8 +11,8 @@ const meta = {
   component: Group,
   args: { title: 'Inflar', hint: 'Engorda las letras como un globo.', on: true, toggleDelay: 0, onToggle: () => {}, children: null },
   argTypes: { children: { control: false }, head: { control: false } },
-  decorators: [Story => <div style={{ width: 320 }}><Story /></div>],
-  parameters: { docs: { description: { component: 'Tarjeta con interruptor que despliega sus controles. En LunaType Lab es cada efecto. `hint` añade un (i) con tooltip; `head` coloca un control pequeño junto al título.' } } },
+  decorators: [Story => <div style={{ width: 320, padding: 'var(--space-4)', borderRadius: 'var(--radius-xl)', background: 'var(--color-bg-surface)' }}><Story /></div>],
+  parameters: { docs: { description: { component: 'Bloque con interruptor que despliega sus controles. En escritorio solo tiene fondo encendido; en táctil es una tarjeta con borde. En LunaType Lab es cada efecto. `hint` añade un (i) con tooltip; `head` coloca un control pequeño junto al título.' } } },
   render: function Render(args) {
     const [, update] = useArgs()
     return (

@@ -19,6 +19,10 @@ En componentes y apps usa siempre los **semánticos**. Los primitivos solo se to
 ### Fondos
 <SemanticTable group="bg" />
 
+`bg/field` es el fondo de lo que se rellena o se pulsa en escritorio (campos, segmentados, chips, botones) y sustituye al borde. `bg/field-strong` marca la opción activa y el paso del ratón. Encima usa `text/primary` o `text/secondary`; `text/muted` no llega a 4,5:1 sobre `bg/field` en claro.
+
+No pongas campos ni botones sobre `bg/inset`: en oscuro es el mismo gris que `bg/field` y el control se queda sin forma. Van sobre `bg/surface` o `bg/canvas`.
+
 ### Texto e iconos
 <SemanticTable group="text" />
 <SemanticTable group="icon" />

@@ -14,7 +14,7 @@ export type AccordionProps = {
   children: ReactNode
 }
 
-/** Acordeón (Figma: componente `accordion`). Título en versalitas, contador y control extra opcional. */
+/** Acordeón (Figma: componente `accordion`). Título, contador y control extra opcional. */
 export function Accordion({ title, open, onToggle, count = 0, extra, children }: AccordionProps) {
   return (
     <div className={`lk-accordion${open ? ' is-open' : ''}`}>
