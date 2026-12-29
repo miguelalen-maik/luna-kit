@@ -499,3 +499,11 @@
 .lk-popover--start .lk-popover-panel { left: 0; }
 .lk-popover--center .lk-popover-panel { left: 50%; transform: translateX(-50%); }
 .lk-popover--end .lk-popover-panel { right: 0; }
+
+/* ---------- skeleton ---------- */
+/* solo cambia la opacidad: así sigue latiendo aunque la página esté ocupada calculando */
+.lk-skeleton { display: block; flex: none; max-width: 100%; background: var(--color-bg-element); border-radius: var(--radius-lg); animation: lk-skeleton-pulse 0.8s ease-in-out infinite alternate; }
+.lk-skeleton--text { height: 12px; border-radius: var(--radius-sm); }
+.lk-skeleton--circle { aspect-ratio: 1; border-radius: var(--radius-full); }
+@keyframes lk-skeleton-pulse { from { opacity: 1; } to { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .lk-skeleton { animation: none; } }
