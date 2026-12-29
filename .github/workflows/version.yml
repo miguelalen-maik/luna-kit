@@ -1,0 +1,58 @@
+# En cada PR: comprueba que compila y que se ha subido la versión.
+# Al fusionar en main: crea la etiqueta y la release de esa versión. Las apps se enteran por la etiqueta.
+name: Versión de Luna Kit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: version-${{ github.ref }}
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Compilar
+        run: npm ci && npm run typecheck
+      - name: Comprobar la versión
+        run: bash scripts/comprobar-version.sh
+
+  publicar:
+    needs: comprobar
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Crear la versión si no existe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(node -p "require('./package.json').version")"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag ya está publicada"
+            exit 0
+          fi
+          anterior=$(git tag -l 'v*' --merged HEAD --sort=-v:refname | head -n 1)
+          git log --no-merges -n 30 --format='- %s' ${anterior:+"$anterior..HEAD"} > /tmp/notas.md
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Luna Kit ${tag#v}" --notes-file /tmp/notas.md
