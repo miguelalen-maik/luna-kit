@@ -11,7 +11,7 @@ const meta = {
   args: { title: 'Anatomía', open: true, count: 2, onToggle: () => {}, children: null },
   argTypes: { children: { control: false }, extra: { control: false } },
   decorators: [Story => <div style={{ width: 320 }}><Story /></div>],
-  parameters: { docs: { description: { component: 'Bloque plegable de panel. Título en versalitas, contador de elementos activos y hueco opcional a la derecha (`extra`). Figma: `accordion`.' } } },
+  parameters: { docs: { description: { component: 'Bloque plegable de panel. Título, contador de elementos activos y hueco opcional a la derecha (`extra`). Figma: `accordion`.' } } },
   render: function Render(args) {
     const [{ open }, update] = useArgs()
     return (

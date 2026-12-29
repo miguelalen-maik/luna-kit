@@ -21,7 +21,7 @@ export type GroupProps = {
   children: ReactNode
 }
 
-/** Tarjeta con interruptor que despliega sus controles (en LunaType Lab, cada efecto). */
+/** Bloque con interruptor que despliega sus controles (en LunaType Lab, cada efecto). */
 export function Group({ title, hint, on, onToggle, head, mixed, toggleDelay = 0, children }: GroupProps) {
   const [open, setOpen] = useState(on)
   const timer = useRef<number | undefined>(undefined)

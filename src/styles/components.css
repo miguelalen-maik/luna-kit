@@ -525,3 +525,78 @@
 .lk-toast--lg .lk-toast-text { padding-right: var(--space-3); }
 @keyframes lk-toast-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .lk-toast { animation: none; } }
+
+/* ---------- compacto: escritorio con ratón ----------
+   Letra de 12 px, filas de 24 y fondo `bg/field` en vez de borde (Figma: tallas md y sm).
+   En táctil y en ventanas estrechas mandan las reglas de arriba; las tallas lg no cambian nunca.
+   :where() no suma especificidad: las apps siguen pudiendo ajustar una clase sin pelearse. */
+@media (min-width: 761px) and (pointer: fine) {
+  .lk-btn:where(:not(.lk-btn--lg, .lk-btn--primary)) { border-color: transparent; background: var(--color-bg-field); }
+  .lk-btn:where(:not(.lk-btn--lg, .lk-btn--primary)):hover:not(:disabled) { background: var(--color-bg-field-strong); }
+  .lk-btn--ghost:where(:not(.lk-btn--lg)) { background: transparent; }
+  .lk-btn--ghost:where(:not(.lk-btn--lg)):hover:not(:disabled) { background: var(--color-bg-element); }
+
+  .lk-icon-btn:where(:not(.lk-icon-btn--lg)) { border-color: transparent; }
+  .lk-icon-btn:where(:not(.lk-icon-btn--lg, .lk-icon-btn--ghost, .lk-icon-btn--danger)) { background: var(--color-bg-field); }
+  .lk-icon-btn:where(:not(.lk-icon-btn--lg)):hover:not(:disabled, [aria-disabled='true']) { border-color: transparent; }
+  .lk-icon-btn:where(:not(.lk-icon-btn--lg, .lk-icon-btn--ghost, .lk-icon-btn--danger)):hover:not(:disabled, [aria-disabled='true']) { background: var(--color-bg-field-strong); }
+
+  .lk-checkbox:where(:not(.lk-checkbox--lg)) .lk-checkbox-box { width: 14px; height: 14px; margin-top: 1px; }
+  .lk-checkbox:where(:not(.lk-checkbox--lg)) .lk-checkbox-box svg { width: 10px; height: 10px; }
+  .lk-checkbox:where(:not(.lk-checkbox--lg)) .lk-checkbox-label { font-size: var(--font-size-xs); line-height: 16px; }
+
+  .lk-switch:where(:not(.lk-switch--lg)) { width: 26px; height: 14px; }
+  .lk-switch:where(:not(.lk-switch--lg)) span { width: 10px; height: 10px; }
+  .lk-switch.is-on:where(:not(.lk-switch--lg)) span { transform: translateX(12px); }
+  .lk-switch.is-mixed:where(:not(.lk-switch--lg)) span { transform: translateX(6px); }
+  /* se ve de 14 px pero se pulsa en 24 */
+  .lk-switch:where(:not(.lk-switch--lg))::after { content: ''; position: absolute; inset: -5px 0; }
+
+  .lk-row:where(:not(.lk-row--lg)) { min-height: 24px; }
+  .lk-row:where(:not(.lk-row--lg)) .lk-row-label { font-size: var(--font-size-xs); }
+
+  .lk-slider:where(:not(.lk-slider--lg, .lk-slider--track)) { grid-template-columns: 48px 1fr; }
+  .lk-slider:where(:not(.lk-slider--lg)) .lk-slider-value {
+    box-sizing: border-box; height: 22px; padding: 0 var(--space-1-5); border-color: transparent; background: var(--color-bg-field);
+    font-size: var(--font-size-xs); line-height: 20px;
+  }
+  .lk-slider:where(:not(.lk-slider--lg)) input[type='range']::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.75px; }
+
+  .lk-segmented:where(:not(.lk-segmented--lg)) { border: 0; padding: 2px; gap: 2px; background: var(--color-bg-field); }
+  .lk-segmented:where(:not(.lk-segmented--lg)) button { height: 20px; padding-block: 0; font-size: var(--font-size-xs); color: var(--color-text-secondary); }
+  .lk-segmented:where(:not(.lk-segmented--lg)) button:is(:hover, .is-on) { color: var(--color-text-primary); }
+  .lk-segmented:where(:not(.lk-segmented--lg)) button.is-on { background: var(--color-bg-field-strong); }
+  .lk-segmented--icons:where(:not(.lk-segmented--lg)) button { height: 24px; }
+  .lk-segmented--compact { padding: 1px; }
+  .lk-segmented--compact button { width: 24px; height: 18px; }
+
+  .lk-accordion + .lk-accordion { border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-1); }
+  .lk-accordion-title { height: 24px; color: var(--color-text-primary); text-transform: none; letter-spacing: 0; }
+  .lk-accordion-count { min-width: 16px; height: 16px; font-size: var(--font-size-2xs); }
+  .lk-accordion-body { gap: var(--space-1); padding-top: var(--space-1); }
+
+  .lk-group { border: 0; padding: var(--space-1) var(--space-2); }
+  .lk-group.is-on { padding-bottom: var(--space-2); background: var(--color-bg-canvas); }
+  .lk-group-head { min-height: 24px; }
+  .lk-group-title h3 { font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); }
+  .lk-group-body { gap: var(--space-1); padding-top: var(--space-1); }
+  /* el aro del tirador se funde con lo que tiene detrás */
+  .lk-group.is-on input[type='range']::-webkit-slider-thumb { border-color: var(--color-bg-canvas); }
+  .lk-group.is-on input[type='range']::-moz-range-thumb { border-color: var(--color-bg-canvas); }
+
+  .lk-chip { border: 0; padding: 2px 8px; background: var(--color-bg-field); }
+  .lk-chip:is(:hover, .is-on) { background: var(--color-bg-field-strong); }
+
+  .lk-field input { padding: 3px 7px; border-color: transparent; background: var(--color-bg-field); font-size: var(--font-size-xs); }
+  .lk-field input::placeholder { color: var(--color-text-secondary); opacity: 1; }
+
+  .lk-swatch-btn:where(:not(.lk-swatch-btn--lg)) { height: 24px; font-size: var(--font-size-xs); }
+  .lk-swatch-btn:where(:not(.lk-swatch-btn--lg)) .lk-swatch { width: 22px; height: 22px; box-shadow: inset 0 0 0 3px var(--color-bg-inset); }
+
+  .lk-number:where(:not(.lk-number--lg)) { height: 24px; border-color: transparent; background: var(--color-bg-field); }
+  .lk-number-box:where(:not(.lk-number-box--lg)) :is(.lk-number-prefix, .lk-number-unit) { color: var(--color-text-secondary); }
+}
+/* con contraste forzado no se pintan los fondos: el borde vuelve a marcar cada control */
+@media (forced-colors: active) and (min-width: 761px) and (pointer: fine) {
+  .lk-segmented, .lk-chip, .lk-group { border: 1px solid; }
+}

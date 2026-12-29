@@ -14,7 +14,7 @@ export type ToolButtonProps = {
   disabled?: boolean
   /** md 28 px · sm 24 px · lg 44 px, para el dedo */
   size?: 'sm' | 'md' | 'lg'
-  /** con borde en reposo */
+  /** con fondo en reposo (en táctil, con borde) */
   border?: boolean
   /** para botones que se quedan pulsados: icono en color de texto principal */
   active?: boolean

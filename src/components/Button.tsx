@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  /** default: borde + fondo hundido · ghost: sin fondo · primary: rosa con bisel (acción principal) */
+  /** default: fondo de campo (en táctil, con borde) · ghost: sin fondo · primary: rosa con bisel (acción principal) */
   variant?: 'default' | 'ghost' | 'primary'
   /** sm 24 px · md 28 px · lg 44 px */
   size?: 'sm' | 'md' | 'lg'
