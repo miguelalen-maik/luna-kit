@@ -22,13 +22,14 @@ export type SliderProps = {
 
 const THUMB = 14
 
-/** Ancho de la caja: 48 px (58 en lg), y más solo si el valor más largo no cabe. Se calcula con los topes para que la pista no baile al mover */
+/** lo que ocupa cada signo en Plus Jakarta Sans, en `em`; las cifras son todas igual de anchas */
+const EM: Record<string, number> = { '-': 0.5, '.': 0.29, '%': 0.98, '°': 0.49, ' ': 0.18, m: 0.91 }
+
+/** Ancho de la caja: 48 px (58 en lg), y más solo si no cabe el valor más largo. Sale de los topes, para que la pista no baile al mover */
 function boxWidth(min: number, max: number, step: number, unit: string, lg: boolean) {
   const decimals = String(step).split('.')[1]?.length ?? 0
-  const digits = Math.max(...[min, max].map(n => n.toFixed(decimals).length))
-  // en `ch`, que es el ancho de un 0: las letras y el % ocupan más
-  const letters = unit.replace(/[\s°]/g, '').length, thin = unit.length - letters
-  return `max(${lg ? 58 : 48}px, calc(${(digits + letters * 1.45 + thin * 0.6).toFixed(2)}ch + ${lg ? 18 : 14}px))`
+  const em = Math.max(...[min, max].map(n => [...`${n.toFixed(decimals)}${unit}`].reduce((w, c) => w + (EM[c] ?? 0.6), 0)))
+  return `max(${lg ? 58 : 48}px, calc(${em.toFixed(2)}em + ${lg ? 17 : 13}px))`
 }
 
 /**
