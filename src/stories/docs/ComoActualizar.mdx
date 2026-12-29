@@ -40,16 +40,18 @@ En `package.json`, sube `version` siguiendo esta regla:
 | Algo nuevo que no rompe nada | componente nuevo | 0.1.1 → **0.2.0** |
 | Algo que obliga a tocar las apps | renombrar una prop | 0.2.0 → **1.0.0** |
 
-Después crea la etiqueta en GitHub (*Releases › Draft a new release*, etiqueta `v0.1.1`).
+Si se te olvida, el PR sale en rojo y te lo dice. Al fusionar, GitHub crea la versión (*Releases*) sin que hagas nada.
 
-## Paso 6 · Actualizar cada app
+## Paso 6 · Fusionar el aviso en cada app
 
-En cada app que use Luna Kit, cambia la versión y reinstala:
+Tres veces al día, cada app mira si hay versión nueva. Si la hay, abre un PR llamado **Luna Kit 0.1.1** con la lista de cambios y te lo asigna.
 
-```bash
-npm install github:miguelalen-maik/luna-kit#v0.1.1
-```
+1. Abre el PR y mira la vista previa de Vercel.
+2. Si se ve bien, fusiónalo. La app se publica sola.
+3. Si el título empieza por **No fusionar todavía**, la app no compila con esa versión: pide a Claude que lo arregle en ese mismo PR.
+
+Si no quieres esperar: en el repo de la app, *Actions › Luna Kit › Run workflow*.
 
 <Callout>
-Cada app decide cuándo actualizarse. Así un cambio en Luna Kit nunca rompe una app sin que tú lo sepas.
+Cada app decide cuándo actualizarse. Así un cambio en Luna Kit nunca rompe una app sin que tú lo sepas. Si cierras el aviso sin fusionar, no vuelve a salir hasta la versión siguiente.
 </Callout>

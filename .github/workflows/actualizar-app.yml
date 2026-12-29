@@ -1,0 +1,126 @@
+# Lo llaman las apps Luna (ver «Cómo usarlo en una app»). Se ejecuta en el repo de la app, con sus permisos.
+# Si hay una versión de Luna Kit más nueva que la instalada, la instala, compila y abre o actualiza un PR.
+name: Actualizar Luna Kit en una app
+
+on:
+  workflow_call:
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      RAMA: luna-kit/actualizar
+      KIT: miguelalen-maik/luna-kit
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Buscar una versión nueva
+        id: buscar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          instalada() { node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));console.log(l.packages["node_modules/luna-kit"].version)'; }
+          actual=$(instalada < package-lock.json)
+          nueva=$(git ls-remote --tags --refs "https://github.com/$KIT" 'v*' | sed 's|.*refs/tags/v||' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          echo "Instalada: $actual. Última: $nueva"
+          echo "actual=$actual" >> "$GITHUB_OUTPUT"
+          echo "nueva=$nueva" >> "$GITHUB_OUTPUT"
+          if [[ $actual == "$nueva" || $(printf '%s\n' "$actual" "$nueva" | sort -V | tail -n 1) != "$nueva" ]]; then
+            echo "La app ya está al día."
+            exit 0
+          fi
+          # La rama guarda lo último que se propuso, aunque el PR se haya cerrado: no se insiste con la misma versión.
+          if gh api "repos/$GITHUB_REPOSITORY/contents/package-lock.json?ref=$RAMA" -H 'Accept: application/vnd.github.raw' > /tmp/lock.json 2> /tmp/error; then
+            if [[ $(instalada < /tmp/lock.json) == "$nueva" ]]; then
+              abiertos=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&head=${GITHUB_REPOSITORY_OWNER}:$RAMA" --jq 'length')
+              if [[ $abiertos != 0 ]]; then
+                echo "La versión $nueva ya está propuesta."
+                exit 0
+              fi
+            fi
+            autor=$(gh api "repos/$GITHUB_REPOSITORY/commits/$RAMA" --jq '.commit.author.name')
+            abierto=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:$RAMA" --jq '.[0].number // empty')
+            if [[ -n $abierto && $autor != 'github-actions[bot]' ]]; then
+              echo "::warning::El PR $abierto tiene arreglos hechos a mano. Fusiónalo o ciérralo para recibir la versión $nueva."
+              exit 0
+            fi
+          elif ! grep -q 'HTTP 404' /tmp/error; then
+            cat /tmp/error
+            exit 1
+          fi
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v6
+        if: steps.buscar.outputs.hay == 'si'
+        with:
+          node-version: 22
+
+      - name: Instalar
+        if: steps.buscar.outputs.hay == 'si'
+        env:
+          NUEVA: ${{ steps.buscar.outputs.nueva }}
+        run: |
+          git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+          npm install "github:$KIT#v$NUEVA"
+
+      - name: Compilar la app
+        if: steps.buscar.outputs.hay == 'si'
+        id: compilar
+        continue-on-error: true
+        run: npm run build
+
+      - name: Abrir el PR
+        if: steps.buscar.outputs.hay == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTUAL: ${{ steps.buscar.outputs.actual }}
+          NUEVA: ${{ steps.buscar.outputs.nueva }}
+          COMPILA: ${{ steps.compilar.outcome }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          titulo="Luna Kit $NUEVA"
+          estado='La app compila con esta versión. Falta mirar cómo se ve: abre la vista previa de Vercel en este PR.'
+          if [[ $COMPILA != success ]]; then
+            titulo="No fusionar todavía: Luna Kit $NUEVA necesita arreglos"
+            estado="**La app no compila con esta versión.** Pídele a Claude que lo arregle en la rama \`$RAMA\` antes de fusionar. [Ver el error]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          fi
+          {
+            echo "Sube Luna Kit de la $ACTUAL a la $NUEVA."
+            echo
+            echo "$estado"
+            echo
+            echo '## Qué cambia en Luna Kit'
+            gh api "repos/$KIT/releases?per_page=100" --jq '.[] | select(.draft | not) | [.tag_name, .body] | @json' > /tmp/releases
+            node -e '
+              const n = v => v.split(".").map(Number)
+              const cmp = (a, b) => { const x = n(a), y = n(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] }
+              const { ACTUAL, NUEVA } = process.env
+              require("fs").readFileSync("/tmp/releases", "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l))
+                .map(([t, b]) => [t.replace(/^v/, ""), b])
+                .filter(([v]) => /^\d+\.\d+\.\d+$/.test(v) && cmp(v, ACTUAL) > 0 && cmp(v, NUEVA) <= 0)
+                .sort((a, b) => cmp(b[0], a[0]))
+                .forEach(([v, b]) => console.log(`\n### ${v}\n\n${b ?? ""}`))'
+          } > /tmp/cuerpo.md
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q -B "$RAMA"
+          git add package.json package-lock.json
+          git commit -q -m "Subir Luna Kit a la $NUEVA"
+          git push -q --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$RAMA"
+
+          abierto=$(gh pr list --head "$RAMA" --state open --json number --jq '.[0].number // empty')
+          if [[ -n $abierto ]]; then
+            gh pr edit "$abierto" --title "$titulo" --body-file /tmp/cuerpo.md
+          else
+            gh pr create --base "$BASE" --head "$RAMA" --title "$titulo" --body-file /tmp/cuerpo.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
+          [[ $COMPILA == success ]]

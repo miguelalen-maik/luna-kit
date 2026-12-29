@@ -29,7 +29,11 @@ vercel.json               publicación de la documentación en Vercel
 ## Publicar la documentación
 
 Proyecto de Vercel conectado a este repo. Vercel lee `vercel.json`: ejecuta `npm run build-storybook` y publica `storybook-static/`.
-El repo puede seguir privado; la web de documentación es pública.
+El repo y la web de documentación son públicos.
+
+## Versiones
+
+Todo cambio en `src/` o `tokens/` tiene que subir `version` en `package.json`; `.github/workflows/version.yml` lo comprueba en el PR y, al fusionar, crea la etiqueta y la release. Las apps llaman a `.github/workflows/actualizar-app.yml`, que les abre un PR con la versión nueva. Cómo conectar una app: Storybook, «Cómo usarlo en una app».
 
 ## Fuentes
 

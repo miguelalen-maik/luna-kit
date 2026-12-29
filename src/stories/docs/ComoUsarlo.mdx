@@ -6,10 +6,10 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 ## 1. Instalar
 
-Mientras el repositorio sea privado, se instala desde GitHub fijando una versión (etiqueta):
+Se instala desde GitHub fijando una versión (etiqueta):
 
 ```bash
-npm install github:miguelalen-maik/luna-kit#v0.1.0
+npm install github:miguelalen-maik/luna-kit#v0.10.0
 ```
 
 También hacen falta React y los iconos Phosphor (la app ya los tiene casi siempre):
@@ -59,3 +59,36 @@ document.documentElement.dataset.theme = 'light'
 ```
 
 Usa siempre los tokens **semánticos** (`--color-bg-*`, `--color-text-*`…), no los primitivos (`--gray-700`): así el tema claro funciona solo.
+
+## 6. Recibir las versiones nuevas
+
+Crea este archivo en la app, en `.github/workflows/luna-kit.yml`:
+
+```yaml
+# Avisa con un PR cuando Luna Kit saca versión nueva. La lógica está en el repo luna-kit.
+# Para no esperar: Actions › Luna Kit › Run workflow.
+name: Luna Kit
+
+on:
+  schedule:
+    - cron: '17 6,11,16 * * *'
+  workflow_dispatch:
+
+concurrency: luna-kit
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    uses: miguelalen-maik/luna-kit/.github/workflows/actualizar-app.yml@main
+```
+
+Y en GitHub, en el repo de la app: *Settings › Actions › General › Workflow permissions*, marca **Allow GitHub Actions to create and approve pull requests** y guarda. Sin esa casilla no puede abrir el aviso.
+
+A partir de ahí, cada versión nueva llega como un PR (ver *Cómo actualizar*).
+
+## 7. No pisar el kit
+
+Si un tamaño, color o espacio del kit no te encaja, cámbialo en el kit. Si la app redefine una variable (por ejemplo `--font-size-sm`), ese valor deja de seguir al sistema de diseño en esa app.
