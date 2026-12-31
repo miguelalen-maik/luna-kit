@@ -570,7 +570,7 @@
   .lk-segmented--compact { padding: 1px; }
   .lk-segmented--compact button { width: 24px; height: 18px; }
 
-  .lk-accordion + .lk-accordion { border-top: 1px solid var(--color-border-subtle); padding-top: var(--space-1); }
+  .lk-accordion + .lk-accordion { padding-top: var(--space-1); }
   .lk-accordion-title { height: 24px; color: var(--color-text-primary); text-transform: none; letter-spacing: 0; }
   .lk-accordion-count { min-width: 16px; height: 16px; font-size: var(--font-size-2xs); }
   .lk-accordion-body { gap: var(--space-1); padding-top: var(--space-1); }
